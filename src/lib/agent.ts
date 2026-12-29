@@ -4,6 +4,7 @@ import { site } from '../config/site';
 export const AGENT_PAGES = [
   { path: '/', title: 'Home' },
   { path: '/doctor/', title: 'About Dr. Tolga Aksan' },
+  { path: '/deep-plane-facelift/', title: 'Deep plane facelift' },
   { path: '/procedures/', title: 'Procedures' },
   { path: '/results/', title: 'Results' },
   { path: '/journey/', title: 'Patient journey' },
