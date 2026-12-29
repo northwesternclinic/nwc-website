@@ -1,4 +1,5 @@
 ---
+import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { type Lang } from '../../i18n';
@@ -16,6 +17,11 @@ const title = current ? `${current.title} | North Western Clinic` : 'Blog | Nort
 const description = current ? current.metaDescription : 'Articles by Dr. Tolga Aksan.';
 const path = current ? topicPath(current.slug) : base;
 const crumbs = [{ name: 'Home', path: '/' }, { name: 'Blog', path: base }, ...(current ? [{ name: current.label, path }] : [])];
+// List thumbnail: public/blog-covers/<slug>.svg, else the cover image, else the first picture in the post.
+const thumb = (p: (typeof all)[number]) => {
+  const cover = `/blog-covers/${p.id.split('/')[1]}.svg`;
+  return existsSync(`public${cover}`) ? cover : p.data.image ?? p.body?.match(/\/uploads\/[^\s"')]+/)?.[0];
+};
 const topicMeta = Object.fromEntries(activeTopics.map((t) => [t.slug, { title: t.title, intro: t.intro, desc: t.metaDescription, path: topicPath(t.slug) }]));
 ---
 <Base lang={lang} title={title} description={description} path={path} jsonLd={[breadcrumbJsonLd(crumbs)]}>
@@ -30,8 +36,11 @@ const topicMeta = Object.fromEntries(activeTopics.map((t) => [t.slug, { title: t
     )}
     {posts.length === 0 && <p class="mt-8 text-muted">New articles are coming soon.</p>}
     {/* All posts are in the page so filtering can animate without a reload. On a topic URL the other posts start hidden. */}
-    <ul class="mt-8 space-y-6" data-blog-list>
-      {all.map((p) => <li data-topic={p.data.topic} hidden={!!current && p.data.topic !== current.slug}><a href={`${base}${p.id.split('/')[1]}/`} class="block">{p.data.image && <img src={p.data.image} alt={p.data.imageAlt ?? ''} class="mb-3 aspect-[16/9] w-full rounded-lg object-cover" loading="lazy" />}<span class="font-display text-xl text-navy">{p.data.title}</span><span class="block text-sm text-muted">{topicBySlug(p.data.topic)?.label} · {p.data.date.toISOString().slice(0, 10)}</span></a></li>)}
+    <ul class="mt-10 space-y-8" data-blog-list>
+      {all.map((p) => <li data-topic={p.data.topic} hidden={!!current && p.data.topic !== current.slug}><a href={`${base}${p.id.split('/')[1]}/`} class="group flex items-center gap-4 sm:gap-6">
+        {thumb(p) && <img src={thumb(p)} alt="" width="480" height="360" class="aspect-[4/3] w-28 shrink-0 rounded-lg object-cover sm:w-52" loading="lazy" />}
+        <span class="min-w-0"><span class="block font-display text-lg leading-snug text-navy group-hover:underline sm:text-xl">{p.data.title}</span><span class="mt-1 block text-sm text-muted">{topicBySlug(p.data.topic)?.label} · {p.data.date.toISOString().slice(0, 10)}</span>{p.data.description && <span class="mt-2 hidden text-sm text-muted sm:block">{p.data.description}</span>}</span>
+      </a></li>)}
     </ul>
   </section>
 </Base>
