@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createRea
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
+import { brotliCompressSync, gzipSync, constants as zc } from 'node:zlib';
 import { handleContact, createRateLimiter } from './server/contact.mjs';
 import { createInstagramFeed } from './server/instagram.mjs';
 import { handleAuth, handleCallback } from './server/oauth.mjs';
@@ -42,6 +43,29 @@ function redirectFor(pathname) {
   if (hit) return hit;
   for (const [prefix, to, code] of prefixes) if (pathname.startsWith(prefix)) return [to, code];
   return null;
+}
+
+
+// Compression for text responses (HTML, CSS, JS, JSON, SVG...). Compressed once per file version and kept in memory.
+const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.mjs', '.json', '.xml', '.txt', '.yml', '.yaml', '.md', '.svg']);
+const packed = new Map();
+function pickEncoding(req) {
+  const h = String(req.headers['accept-encoding'] || '').toLowerCase();
+  if (/\bbr\b/.test(h)) return 'br';
+  if (/\bgzip\b/.test(h)) return 'gzip';
+  return null;
+}
+function compressed(file, enc) {
+  const st = statSync(file);
+  const key = `${enc}:${file}`;
+  const hit = packed.get(key);
+  if (hit && hit.mtime === st.mtimeMs) return hit.body;
+  const raw = readFileSync(file);
+  const body = enc === 'br'
+    ? brotliCompressSync(raw, { params: { [zc.BROTLI_PARAM_QUALITY]: 9, [zc.BROTLI_PARAM_SIZE_HINT]: raw.length } })
+    : gzipSync(raw, { level: 9 });
+  packed.set(key, { mtime: st.mtimeMs, body });
+  return body;
 }
 
 function resolveFile(pathname) {
@@ -218,16 +242,23 @@ const server = createServer(async (req, res) => {
     }
     if (file) {
       const immutable = file.includes(`${sep}_astro${sep}`);
+      const ext = extname(file);
+      const longLived = url.pathname.startsWith('/brand/') || url.pathname.startsWith('/video/');
+      const enc = COMPRESSIBLE.has(ext) ? pickEncoding(req) : null;
+      const body = enc ? compressed(file, enc) : null;
+      const vary = [isPage ? 'Accept' : '', COMPRESSIBLE.has(ext) ? 'Accept-Encoding' : ''].filter(Boolean).join(', ');
       res.writeHead(200, {
         ...securityHeaders(url.pathname),
-        'Content-Type': TYPES[extname(file)] || 'application/octet-stream',
-        'Content-Length': statSync(file).size,
-        'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'public, max-age=300',
-        ...(isPage ? { Vary: 'Accept', Link: linkHeader(url.pathname.endsWith('/') || url.pathname.endsWith('.html') ? url.pathname : `${url.pathname}/`) } : {}),
+        'Content-Type': TYPES[ext] || 'application/octet-stream',
+        'Content-Length': body ? body.length : statSync(file).size,
+        ...(enc ? { 'Content-Encoding': enc } : {}),
+        'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : longLived ? 'public, max-age=86400' : 'public, max-age=300',
+        ...(vary ? { Vary: vary } : {}),
+        ...(isPage ? { Link: linkHeader(url.pathname.endsWith('/') || url.pathname.endsWith('.html') ? url.pathname : `${url.pathname}/`) } : {}),
         ...(url.pathname.startsWith('/.well-known/') ? { 'Access-Control-Allow-Origin': '*' } : {}),
       });
       if (req.method === 'HEAD') return res.end();
-      return createReadStream(file).pipe(res);
+      return body ? res.end(body) : createReadStream(file).pipe(res);
     }
     const nf = join(ROOT, '404.html');
     if (existsSync(nf)) return send(res, 404, readFileSync(nf), { 'Content-Type': 'text/html; charset=utf-8' });

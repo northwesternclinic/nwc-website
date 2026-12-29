@@ -7,6 +7,8 @@ import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { site } from '../config/site';
 import type { Lang } from '../i18n';
 import { localePath } from '../i18n';
+import frauncesLatin from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
+import hankenLatin from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import { webmcpData, webmcpScript } from '../lib/agent';
 interface Props {
   lang: Lang;
@@ -49,6 +51,8 @@ const webmcp = `${webmcpScript()}${JSON.stringify(webmcpData())});`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={hankenLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href={site.favicon} type="image/png" />
     {jsonLd.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
   </head>

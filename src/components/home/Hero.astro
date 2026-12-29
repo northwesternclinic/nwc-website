@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../../config/site';
+import heroPortrait from '../../assets/dr-aksan-portrait.jpg';
 import { type Lang } from '../../i18n';
 import ContactForm from '../ContactForm.astro';
 import TrustpilotWidget from '../TrustpilotWidget.astro';
@@ -16,7 +18,7 @@ const facts = [
 <section>
   <div class="wrap grid gap-12 pb-16 pt-12 md:grid-cols-12 md:gap-8 md:pb-24 md:pt-20">
     <div class="md:col-span-7 md:self-center">
-      <h1 class="hero-in">{site.doctor.name}</h1>
+      <h1>{site.doctor.name}</h1>
       <p class="hero-in mt-8 text-xl text-ink md:text-3xl" style="--d:120ms">{'Plastic, Reconstructive & Aesthetic Surgeon'}</p>
       <hr class="hero-in mt-8 h-0.5 w-24 border-0 bg-gold md:w-40" style="--d:200ms" aria-hidden="true" />
       <p class="hero-in mt-8 text-lg text-ink md:text-2xl" style="--d:260ms">{'Deep Plane Face & Neck Lift · Body Contouring'}</p>
@@ -31,8 +33,9 @@ const facts = [
         </p>
       </div>
     </div>
-    <img src={site.doctor.photos.hero.src} alt={site.doctor.photos.hero.alt[lang]} width="1206" height="1190" fetchpriority="high"
-      class="hero-in order-first aspect-[1206/1190] w-full rounded-md object-cover md:order-none md:col-span-5" style="--d:150ms" />
+    <Image src={heroPortrait} alt={site.doctor.photos.hero.alt[lang]} widths={[400, 640, 800, 1206]} sizes="(min-width: 1152px) 470px, (min-width: 768px) 42vw, calc(100vw - 48px)"
+      format="webp" quality={78} loading="eager" fetchpriority="high" decoding="async"
+      class="order-first aspect-[1206/1190] w-full rounded-md object-cover md:order-none md:col-span-5" />
     <div class="hero-in grid gap-12 md:col-span-12 md:grid-cols-12 md:gap-8" style="--d:250ms">
       <div id="contact" class="scroll-mt-24 md:col-span-7">
         <p class="eyebrow">Contact</p>
