@@ -72,6 +72,9 @@
 /* Hero entrance: one lead, supports follow, portrait carries itself. */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .hero-in { animation: rise 800ms var(--ease) both; animation-delay: var(--d, 0ms); }
+/* Title and portrait are the first/largest paint: slide up without starting at opacity 0, so they are visible at once. */
+@keyframes slide { from { transform: translateY(24px); } to { transform: none; } }
+.hero-slide { animation: slide 800ms var(--ease) both; animation-delay: var(--d, 0ms); }
 
 /* Inner pages: top-level sections rise in one after another, like the home hero. */
 .page-in > * { animation: rise 800ms var(--ease) both; }
@@ -88,6 +91,6 @@
   .page-in > * { animation: none; }
   @view-transition { navigation: none; }
   .js [data-reveal] { transform: none; transition: opacity 200ms linear; transition-delay: 0ms; }
-  .hero-in { animation: none; }
+  .hero-in, .hero-slide { animation: none; }
   .js .tagline .w { opacity: 1; }
 }
