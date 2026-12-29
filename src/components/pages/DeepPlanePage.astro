@@ -1,0 +1,281 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import FaceMap from '../FaceMap.astro';
+import WhatsAppButton from '../WhatsAppButton.astro';
+import { RESULT_PHOTOS } from '../../lib/info-pages';
+import { breadcrumbJsonLd, faqJsonLd } from '../../lib/jsonld';
+import { site } from '../../config/site';
+import { type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const path = '/deep-plane-facelift/';
+const title = 'Deep Plane Face and Neck Lift in Istanbul | Dr. Tolga Aksan';
+const description = 'Deep plane facelift, neck lift, upper and lower eyelid surgery, temporal and brow lift explained in plain English by North Western Clinic, Istanbul.';
+const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/results/*.png', { eager: true });
+
+const steps = [
+  { t: 'The deeper layer is lifted', d: 'Dr. Tolga works under the SMAS, the layer that supports your face. Skin and SMAS move together, so the skin itself doesn’t have to be pulled tight.' },
+  { t: 'The ligaments are released', d: 'Small ligaments hold the face in place. Releasing them lets the cheek and jawline move freely, instead of being pulled against them.' },
+  { t: 'The face moves up, not back', d: 'The midface is lifted upwards at about 45 degrees. This is what helps you avoid a wide, wind-swept look.' },
+  { t: 'The neck is treated too', d: 'When the neck is part of your plan, it starts with liposuction. Then the neck muscles are tightened and the extra skin is removed.' },
+];
+const areas = [
+  {
+    id: 'face', img: 'face', name: 'Deep plane facelift', line: 'For dropped cheeks, jowls and a jawline that is no longer clear.',
+    alt: 'Drawing of a face with arrows from the cheeks and jaw pointing upwards and outwards',
+    rows: [
+      ['What it treats', 'The cheeks, the folds beside the nose, the jowls and the jawline. These change because the deeper tissue drops with age, not only because the skin gets loose.'],
+      ['How Dr. Tolga does it', 'He goes under the SMAS, the layer that supports your face, and releases the small ligaments that hold it down. Then he lifts skin and SMAS together, upwards at about 45 degrees, and fixes them in their new place. Extra skin is removed without pulling it tight.'],
+      ['Where the scar is', 'In front of the hairline at the temple, along the front of the ear, around the earlobe and behind the ear.'],
+      ['What you may feel after', 'Tightness, swelling and numb cheeks or ears. Numbness often lasts for several months while the small skin nerves recover.'],
+      ['What it can’t do', 'It doesn’t improve skin quality, sun damage or fine lines, and it doesn’t stop ageing. The folds beside the nose get softer, but they don’t disappear.'],
+    ],
+  },
+  {
+    id: 'neck', img: 'neck', name: 'Neck lift', line: 'For loose skin, bands or fullness under the chin.',
+    alt: 'Drawing of a neck with arrows pointing up towards the jaw',
+    rows: [
+      ['What it treats', 'Loose neck skin, the vertical bands of the neck muscle, and fat under the chin that hides the line between jaw and neck.'],
+      ['How Dr. Tolga does it', 'It starts with liposuction. Deeper fat under the neck muscle is reduced too. Then he tightens the muscle, called the platysma, and removes the extra skin. We don’t remove only skin, because loose muscle underneath would still show.'],
+      ['Where the scar is', 'The muscle is tightened through the face and neck lift incisions, so you avoid a long scar under the chin. Liposuction needs one very small incision.'],
+      ['What you may feel after', 'A tight feeling when you turn your head, some firm areas and numbness. These usually soften over weeks to months. You wear a compression garment, and at the end of week three Dr. Tolga looks at your photos and decides if you still need it at night.'],
+      ['What it can’t do', 'Your neck still follows your own bone structure. Bands can come back over time. We very rarely remove the saliva glands under the jaw, because they are healthy, working organs.'],
+    ],
+  },
+  {
+    id: 'upper-eyelids', img: 'upper-eyelid', name: 'Upper eyelid surgery', line: 'For loose skin that folds over the upper lid.',
+    alt: 'Drawing of two eyes with a red line in the crease of each upper eyelid, showing where the scar sits',
+    rows: [
+      ['What it treats', 'Extra skin that makes the eyes look heavy or tired. Some people also find it hard to put on eye make-up.'],
+      ['How Dr. Tolga does it', 'He removes the extra skin, and a little fat if it is needed. He leaves enough skin for your eyes to close comfortably.'],
+      ['Where the scar is', 'In the natural crease of the eyelid. When your eyes are open, it is usually hard to see.'],
+      ['What you may feel after', 'Swelling, bruising, and watery, dry or sensitive eyes. This can last a few weeks.'],
+      ['What it can’t do', 'It doesn’t lift the eyebrow. If a low brow is the real reason your eyes look heavy, a temporal lift may help more. If you don’t want this surgery, it can usually be left out of your plan.'],
+    ],
+  },
+  {
+    id: 'lower-eyelids', img: 'lower-eyelid', name: 'Lower eyelid surgery', line: 'For bags, hollows or loose skin under the eyes.',
+    alt: 'Drawing of two eyes with a red line just under the lower lashes, showing where the scar sits, and small arrows pointing upwards',
+    rows: [
+      ['What it treats', 'Bags, the hollow between eyelid and cheek, and loose skin under the eyes.'],
+      ['How Dr. Tolga does it', 'When it suits you, he moves the fat that is already there to smooth the step between eyelid and cheek, instead of only taking it out. A small amount of skin is removed. If the lid is loose, he may add extra support at the outer corner.'],
+      ['Where the scar is', 'Just under the lower lashes.'],
+      ['Why it often belongs to the plan', 'When the cheek is lifted upwards, the skin under the eyes moves up too. In some people it gathers there and looks tired. That is why Dr. Tolga makes the final decision after he examines you in Istanbul.'],
+      ['What it can’t do', 'It doesn’t remove dark colour in the skin, or the lines that appear when you smile.'],
+    ],
+  },
+  {
+    id: 'temporal-lift', img: 'temporal', name: 'Temporal lift or brow lift', line: 'For brows and temples that have dropped.',
+    alt: 'Drawing of a face with red lines in front of the hairline at the temples and arrows lifting the outer brows',
+    rows: [
+      ['What it treats', 'A temporal lift raises the outer part of the brow and the temple. A brow lift raises the whole brow, including the middle.'],
+      ['What we usually do', 'A temporal lift. It continues from the facelift incision, supports the lifted midface and keeps your expression natural. For most facelift patients this is enough.'],
+      ['When a brow lift may be better', 'If the whole brow is low, including the middle, some patients can have a brow lift from inside the hairline. Dr. Tolga works through a few small cuts hidden in the hair and lifts the brow from there. It doesn’t suit everyone, so he decides after he examines you.'],
+      ['Where the scar is', 'Temporal lift: just in front of the hairline at the temple, as a smooth line, so your hairline stays in its natural place. Brow lift: a few short scars inside the hair.'],
+      ['What you may feel after', 'Tightness or numbness at the temple, forehead or scalp. The brow can move less for a while. Some people lose a little hair near the scar, and it is usually temporary.'],
+      ['What it can’t do', 'It isn’t made to give a strong “fox eye” look. If you like a slightly lifted eye, tell us, and Dr. Tolga will say honestly what is possible for you.'],
+    ],
+  },
+];
+const lifts = [
+  ['Which part it lifts', 'The outer brow and temple', 'The whole brow, including the middle'],
+  ['May help with', 'A heavy outer corner of the eye', 'A low brow all the way across'],
+  ['How it is done', 'Through the facelift incision, continued at the temple', 'Through a few small cuts inside the hair'],
+  ['Where the scar is', 'In front of the hairline at the temple', 'Hidden inside the hair'],
+  ['Who it is for', 'Most of our facelift patients', 'Some patients, after an examination'],
+];
+const plan = [
+  { t: 'Face and neck', d: 'Usually planned together, because the jawline sits between them. Lifting one and leaving the other can look unbalanced.' },
+  { t: 'Lower eyelids', d: 'Often needed when the cheek is lifted. The final decision is made at your examination.' },
+  { t: 'Temporal lift or brow lift', d: 'A temporal lift is often included to support the midface. If your whole brow is low, Dr. Tolga checks if a brow lift from inside the hairline suits you better.' },
+  { t: 'Upper eyelids', d: 'Your choice in most cases. It can usually be left out if it doesn’t bother you.' },
+];
+const before = [
+  ['Send photos and your health history', 'Include older surgery, filler, threads and every medicine you take. Dr. Tolga studies them, and we send you a personal plan.'],
+  ['4 weeks before', 'Stop smoking, vaping and all nicotine. It reduces the blood supply your skin needs to heal.'],
+  ['2 weeks before', 'Stop vitamins and herbal supplements. Please don’t stop a prescribed medicine yourself. Ask us first, and we check it with the anaesthetist.'],
+  ['If you have filler', 'We prefer it to be dissolved before surgery, as early as possible. It isn’t required for everyone.'],
+  ['The day before', 'You arrive in Istanbul, go straight to the hospital and have your tests.'],
+];
+const day = [
+  ['Morning', 'Dr. Tolga visits you in your room. You look at your face together, agree the final plan and he marks the lines. The anaesthetist checks your health and test results.'],
+  ['Surgery', 'You are asleep under general anaesthetic. Dr. Tolga does the operation from start to finish. He takes time to stop any bleeding before he closes the skin, and uses special tapes to support your face.'],
+  ['First night', 'You wake up in recovery, then a private nurse stays by your side, until the next morning if you need it. You take your first short walk with help.'],
+  ['Next morning', 'Dr. Tolga sees you and decides if you are ready for the medical hotel. If you aren’t, you stay in hospital.'],
+];
+const values = [
+  { t: 'Refinement, not transformation', d: 'We want people to say you look well, not ask what you had done. Your expressions and the features that make you yourself should stay.' },
+  { t: 'No exaggerated surgery', d: 'More surgery is not a better result. Dr. Tolga plans what your face needs and avoids going further, even when he is asked to.' },
+  { t: 'Natural comes first', d: 'We respect how your face is built. We don’t copy someone else’s jawline or follow a trend that may look dated in a few years.' },
+  { t: 'Full transparency', d: 'We talk about scars, risks and limits before you book. We share our own complication figure, and we tell you if surgery isn’t the right choice for you.', href: '/blog/facelift-risks-what-can-go-wrong-and-how-do-we-reduce-it/', link: 'See our figure and the risks' },
+];
+const goodFit = ['Your cheeks have dropped or your jowls show', 'Your jawline is no longer clear', 'Your neck is loose or has bands', 'You want to look rested, not different'];
+const notFit = ['You mainly want to treat fine lines', 'You smoke or vape and can’t stop', 'A health condition makes surgery unsafe', 'You expect a perfect or permanent result'];
+const compare = [
+  ['What moves', 'Skin and SMAS together, as one layer', 'The SMAS is folded or tightened, and the skin is lifted separately'],
+  ['Ligaments', 'Released', 'Usually not released, or only partly'],
+  ['Midface', 'Lifted as part of the same operation', 'Less effect on the midface'],
+];
+const recovery = [
+  ['Days 1 to 3', 'You feel tight, tired and swollen. Swelling usually peaks around days three to four.'],
+  ['Days 4 to 7', 'You have more energy. One side may look fuller than the other. Dr. Tolga checks you before you fly.'],
+  ['Week 2', 'Bruises begin to fade. You are at home and send us photos.'],
+  ['Weeks 3 to 6', 'Your jawline and neck look clearer. Most people are back at work and seeing friends.'],
+  ['Months 2 to 3', 'Your face looks and feels more like you.'],
+  ['Months 6 to 12', 'Your result and scars settle.'],
+];
+const activity = [['Driving', '10 to 14 days'], ['Desk work', '2 to 3 weeks'], ['Sleeping on your side', '4 weeks'], ['Exercise', '6 weeks'], ['Make-up, eyes too', '8 weeks'], ['Hair colour', '8 to 10 weeks'], ['Swimming and sauna', '12 weeks']];
+const risks = [
+  { t: 'Face and neck', d: 'Bleeding under the skin, infection, slow healing or skin loss, thick scars, numbness, and weakness in part of the face. Weakness is usually temporary. Permanent nerve injury is rare, but it does happen.' },
+  { t: 'Eyelids', d: 'Dry or watery eyes, uneven eyes, blurred or double vision for a while, and trouble closing the eyes. Rarely, the lower lid is pulled down, or bleeding behind the eye threatens your sight.' },
+  { t: 'Temporal or brow lift', d: 'Numbness, hair loss near the scar, uneven brows, and weaker movement of the brow, which is usually temporary.' },
+  { t: 'Any operation', d: 'Blood clots in a leg or lung, and a reaction to the anaesthetic. We use compression stockings, early walking and, depending on your tests, a medicine to lower the risk of clots.' },
+];
+const faqs = [
+  { q: 'How long does a deep plane facelift last?', a: 'Nobody can give you an exact number. You keep ageing, but from a fresher starting point. Reviews show lasting results with both deep plane and SMAS facelifts, and they haven’t proved that one clearly lasts longer. Your skin, genes, sun, weight changes and smoking all matter.' },
+  { q: 'Is an “extended” deep plane facelift different?', a: 'Surgeons use the word in different ways, so ask what they mean by it. With us it is not a separate operation or an upgrade. Releasing the holding ligaments is already part of Dr. Tolga’s deep plane facelift.' },
+  { q: 'Will I look pulled or different?', a: 'The aim is that people say you look well, not that you had surgery. Because the deeper layer carries the lift, the skin can be closed without strong tension. You will still look like you.' },
+  { q: 'Will my lines disappear?', a: 'Some lines soften, but a facelift is not a treatment for lines. It improves your face at rest. Lines that appear when you smile will still be there, because they come from movement.' },
+  { q: 'Can I have only a neck lift?', a: 'Sometimes. If you also have jowls, a neck lift alone won’t treat them and the result can disappoint you. Dr. Tolga tells you which one makes sense when he sees your photos and examines you.' },
+  { q: 'Do I have to have everything on this page?', a: 'No. You choose, and Dr. Tolga tells you honestly what helps and what doesn’t. We don’t add an operation because it is on a list.' },
+  { q: 'Can I have surgery if I have had a facelift before?', a: 'Often yes, but it needs more care, because there is scar tissue and the blood supply may be different. Tell us what you had, when, and who did it.' },
+  { q: 'Why is lower eyelid surgery often part of the plan?', a: 'When the cheek is lifted upwards, the skin under the eyes moves up too. In some people it gathers there. Treating the lower eyelids at the same time helps the result look fresh. Dr. Tolga decides after he examines you.' },
+  { q: 'Do you add fat transfer to a facelift?', a: 'No. Fat can settle unevenly while your face is healing, and it may not stay where it was placed. If you still feel you need volume about a year later, we can look at it separately.' },
+  { q: 'Is it done under general anaesthetic?', a: 'Yes, we use general anaesthetic for a full face and neck lift. An anaesthetist checks your history, medicines and test results before surgery.' },
+];
+const read = [
+  ['where-are-facelift-scars-and-how-do-they-heal', 'Where Are Facelift Scars, and How Do They Heal?'],
+  ['facelift-recovery-week-by-week-what-to-expect', 'Facelift Recovery Week by Week'],
+  ['facelift-risks-what-can-go-wrong-and-how-do-we-reduce-it', 'Facelift Risks: What Can Go Wrong?'],
+  ['your-facelift-week-in-istanbul-a-day-by-day-guide', 'Your Facelift Week in Istanbul'],
+];
+const procedure = {
+  '@context': 'https://schema.org', '@type': 'MedicalProcedure', name: 'Deep plane facelift', description, url: new URL(path, site.url).href,
+  procedureType: 'https://schema.org/SurgicalProcedure', bodyLocation: 'Face and neck', performer: { '@type': 'Physician', name: site.doctor.name, url: new URL('/doctor/', site.url).href },
+};
+---
+<Base lang={lang} title={title} description={description} path={path} jsonLd={[procedure, faqJsonLd(faqs), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Deep plane facelift', path }])]}>
+  <div class="wrap grid items-center gap-12 py-14 md:grid-cols-12 md:py-20">
+    <div class="space-y-6 md:col-span-7">
+      <p class="eyebrow flex items-center gap-2"><svg aria-hidden="true" viewBox="0 0 20 20" class="h-3.5 w-3.5 text-gold" fill="currentColor"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L10 14.8l-5.3 2.9 1.1-5.9L1.500 7.7l5.9-.8z" /></svg>Our specialism</p>
+      <h1 class="!text-5xl md:!text-6xl lg:!text-7xl">Deep plane face and neck lift</h1>
+      <p class="max-w-xl text-lg text-ink">A deep plane facelift lifts the deeper layer of your face, not just the skin. It is used for dropped cheeks, jowls and a loose neck, and the aim is simple: you, but rested.</p>
+      <p class="max-w-xl text-muted">Dr. Tolga Aksan does the whole operation himself, in a hospital in Istanbul.</p>
+      <WhatsAppButton lang={lang} />
+    </div>
+    <div class="md:col-span-5"><FaceMap /></div>
+  </div>
+
+  <nav aria-label="On this page" class="wrap flex flex-wrap gap-2 py-8">
+    {[...areas.map((a) => [a.id, a.name]), ['plan', 'Your plan'], ['results', 'Results'], ['recovery', 'Recovery'], ['risks', 'Risks'], ['questions', 'Questions']].map(([id, t]) => <a href={`#${id}`} class="rounded-full border border-navy/30 px-4 py-1.5 text-sm text-navy transition-colors duration-200 hover:bg-navy hover:text-white">{t}</a>)}
+  </nav>
+
+  <section class="bg-navy text-ivory">
+    <div class="wrap py-16 md:py-24">
+      <p class="eyebrow !text-gold">Our philosophy</p>
+      <h2 class="mt-4 max-w-3xl !text-ivory">Refinement, not a different face</h2>
+      <ul class="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">{values.map((v) => <li class="border-t border-gold/50 pt-5"><h3 class="!font-sans text-lg font-semibold !tracking-normal !text-ivory">{v.t}</h3><p class="mt-2 text-ivory/80">{v.d}</p>{v.href && <a href={v.href} class="mt-3 inline-block text-gold underline">{v.link}</a>}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="border-b border-line bg-paper">
+    <div class="wrap py-16 md:py-20">
+      <h2>What does “deep plane” mean?</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
+        <figure><img src="/illustrations/deep-plane-layers.svg" alt="Layers of the face from the surface down: skin, fat, SMAS, the deep plane, muscle and nerves, and bone. The deep plane lies just under the SMAS." width="720" height="560" class="w-full rounded-xl" loading="lazy" /><figcaption class="mt-3 text-sm text-muted">Simplified drawing. The lift happens just under the SMAS.</figcaption></figure>
+        <ol class="space-y-6">{steps.map((s, i) => <li class="flex gap-4"><span class="font-display text-2xl text-clay">{i + 1}</span><div><h3 class="!font-sans text-lg font-semibold !tracking-normal">{s.t}</h3><p class="mt-1 text-muted">{s.d}</p></div></li>)}</ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-20">
+    <h2 class="max-w-3xl">Each operation, explained simply</h2>
+    <p class="mt-5 max-w-2xl text-muted">The face doesn’t age in one place only. These five operations can be done together, in one operation, or separately. The red lines show where the scars usually sit, and the gold arrows show the direction of the lift.</p>
+    <div class="mt-6">
+      {areas.map((a, i) => (
+        <article id={a.id} class="grid scroll-mt-24 gap-8 border-t border-line py-12 md:grid-cols-12 md:gap-14 md:py-16">
+          <div class="md:col-span-5">
+            <div class="md:sticky md:top-28">
+              <img src={`/illustrations/area-${a.img}.svg`} alt={a.alt} width="480" height="360" loading="lazy" class="w-full rounded-xl" />
+              <h3 class="mt-6 text-3xl"><span class="mr-2 text-clay">{i + 1}</span>{a.name}</h3>
+              <p class="mt-2 text-lg text-muted">{a.line}</p>
+            </div>
+          </div>
+          <dl class="md:col-span-7">{a.rows.map(([q, t]) => <div class="border-b border-line py-5 first:pt-0 last:border-0"><dt class="font-semibold text-ink">{q}</dt><dd class="mt-1 text-muted">{t}</dd></div>)}</dl>
+        </article>
+      ))}
+    </div>
+    <div class="mt-2 max-w-3xl">
+      <h3 class="text-2xl">Temporal lift or brow lift: what is the difference?</h3>
+      <div class="post-body [&_table]:!table [&_table]:table-fixed [&_td]:!min-w-0 [&_th]:!min-w-0"><table><thead><tr><th></th><th>Temporal lift</th><th>Brow lift</th></tr></thead><tbody>{lifts.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>
+    </div>
+  </section>
+
+  <section id="plan" class="scroll-mt-20 border-y border-line bg-paper">
+    <div class="wrap py-16 md:py-20">
+      <h2>Which ones do you need?</h2>
+      <p class="mt-5 max-w-2xl text-muted">Maybe all of them, maybe one. These are the usual reasons, and your own face decides.</p>
+      <ul class="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-2">{plan.map((x) => <li class="border-t border-line pt-4"><h3 class="!font-sans text-lg font-semibold !tracking-normal">{x.t}</h3><p class="mt-1 text-muted">{x.d}</p></li>)}</ul>
+      <p class="mt-10 max-w-2xl text-muted"><b class="font-semibold text-ink">What we don’t add:</b> fat transfer and CO2 laser on the same day as a facelift. Your face needs its strength to heal first. We can talk about both later.</p>
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-20">
+    <h2>Is it right for you?</h2>
+    <div class="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
+      <div><h3 class="!font-sans text-lg font-semibold !tracking-normal">It may suit you if</h3><ul class="mt-4">{goodFit.map((x) => <li class="border-t border-line py-3">{x}</li>)}</ul></div>
+      <div><h3 class="!font-sans text-lg font-semibold !tracking-normal">It may not be right if</h3><ul class="mt-4">{notFit.map((x) => <li class="border-t border-line py-3">{x}</li>)}</ul></div>
+    </div>
+    <p class="mt-8 max-w-2xl text-muted">There is no perfect age. Dr. Tolga looks at your face, your skin and your health. Sometimes his honest answer is to wait, or to choose something smaller.</p>
+  </section>
+
+  <section id="results" class="scroll-mt-20 border-y border-line bg-paper">
+    <div class="wrap py-16 md:py-20">
+      <h2>Results</h2>
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2">{RESULT_PHOTOS.map((r) => <li><Image src={photos[`../../assets/results/${r.file}.png`].default} alt={r.alt} widths={[420, 640, 860]} sizes="(min-width: 768px) 540px, 100vw" format="webp" quality={80} loading="lazy" class="h-auto w-full rounded-xl" /><p class="mt-2 text-sm text-muted">{r.alt}.</p></li>)}</ul>
+      <p class="mt-6 text-sm text-muted">Shown with the patients’ written consent. These are early results. Everyone heals differently, and results are not guaranteed.</p>
+    </div>
+  </section>
+
+  <section class="wrap py-16 md:py-20">
+    <h2>Deep plane or SMAS facelift?</h2>
+    <p class="mt-5 max-w-2xl text-muted">Both can give a very good result in the right hands. Dr. Tolga prefers the deep plane because it lifts the midface and jawline in one piece.</p>
+    <div class="post-body [&_table]:!table [&_table]:table-fixed [&_td]:!min-w-0 [&_th]:!min-w-0"><table><thead><tr><th></th><th>Deep plane</th><th>SMAS</th></tr></thead><tbody>{compare.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody></table></div>
+    <p class="mt-4 max-w-2xl text-sm text-muted">Studies haven’t proved that one technique is clearly better for everyone. A <a class="underline" href="https://pubmed.ncbi.nlm.nih.gov/40801931/">2025 review of 21 studies</a> found lasting results and satisfied patients with both. Ask us about the risks of each one for you.</p>
+  </section>
+
+  <section class="border-y border-line bg-paper">
+    <div class="wrap grid gap-14 py-16 md:grid-cols-2 md:py-20">
+      <div><h2>Before surgery</h2><dl class="mt-8">{before.map(([a, b]) => <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"><dt class="font-semibold">{a}</dt><dd class="text-muted">{b}</dd></div>)}</dl></div>
+      <div><h2>The day of surgery</h2><dl class="mt-8">{day.map(([a, b]) => <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"><dt class="font-semibold">{a}</dt><dd class="text-muted">{b}</dd></div>)}</dl><p class="mt-4"><a class="link-u" href="/blog/your-facelift-week-in-istanbul-a-day-by-day-guide/">Your whole week in Istanbul, day by day</a></p></div>
+    </div>
+  </section>
+
+  <section id="recovery" class="wrap scroll-mt-20 grid gap-14 py-16 md:grid-cols-2 md:py-20">
+    <div><h2>Recovery</h2><dl class="mt-8">{recovery.map(([a, b]) => <div class="grid gap-1 border-t border-line py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"><dt class="font-semibold">{a}</dt><dd class="text-muted">{b}</dd></div>)}</dl></div>
+    <div><h2>When can I…?</h2><dl class="mt-8">{activity.map(([a, b]) => <div class="flex justify-between gap-6 border-t border-line py-3"><dt>{a}</dt><dd class="text-right font-semibold">{b}</dd></div>)}</dl><p class="mt-4 text-sm text-muted">Our usual advice after face, neck and eyelid surgery. Your healing decides, so always ask before you start.</p><p class="mt-4"><a class="link-u" href="/blog/facelift-recovery-week-by-week-what-to-expect/">Recovery week by week</a></p></div>
+  </section>
+
+  <section id="risks" class="scroll-mt-20 border-y border-line bg-paper">
+    <div class="wrap py-16 md:py-20">
+      <h2>What can go wrong?</h2>
+      <p class="mt-5 max-w-2xl text-muted">We want you to read this before you book. Serious problems are uncommon, but no surgeon can promise you surgery without risk.</p>
+      <ul class="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-2">{risks.map((x) => <li class="border-t border-line pt-4"><h3 class="!font-sans text-lg font-semibold !tracking-normal">{x.t}</h3><p class="mt-1 text-muted">{x.d}</p></li>)}</ul>
+      <p class="mt-10 max-w-3xl border-l-4 border-gold pl-5"><b class="font-semibold">Get emergency help straight away</b> for sudden painful swelling, bleeding that won’t stop, sudden change in your vision or strong eye pain, trouble breathing, chest pain or a painful swollen leg. In the UK, call 999 or go to A&amp;E. In Istanbul, press the call button or call us.</p>
+      <p class="mt-8 flex flex-wrap gap-x-6 gap-y-3"><a class="link-u" href="/blog/facelift-risks-what-can-go-wrong-and-how-do-we-reduce-it/">All the risks, with numbers</a><a class="link-u" href="/blog/where-are-facelift-scars-and-how-do-they-heal/">Where the scars are</a><a class="link-u" href="https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/eyelid-surgery/">NHS: eyelid surgery</a></p>
+    </div>
+  </section>
+
+  <section id="questions" class="wrap max-w-3xl scroll-mt-20 py-16 md:py-20">
+    <h2>Questions we often hear</h2>
+    <div class="mt-8">{faqs.map((f) => <details class="border-t border-line py-4"><summary class="cursor-pointer font-display text-xl text-ink">{f.q}</summary><p class="mt-3 text-muted">{f.a}</p></details>)}</div>
+  </section>
+
+  <section class="wrap pb-16 md:pb-20">
+    <h2>Read more</h2>
+    <ul class="mt-8 grid grid-cols-2 gap-5 md:grid-cols-4">{read.map(([slug, t]) => <li><a href={`/blog/${slug}/`} class="group block"><img src={`/blog-covers/${slug}.svg`} alt="" width="480" height="360" loading="lazy" class="aspect-[4/3] w-full rounded-lg object-cover" /><span class="mt-3 block font-display text-lg leading-snug text-navy group-hover:underline">{t}</span></a></li>)}</ul>
+    <div class="mt-14 rounded-xl bg-paper p-8 text-center md:p-12"><p class="font-display text-3xl">Ask Dr. Tolga about your face</p><p class="mx-auto mb-6 mt-3 max-w-lg text-muted">Send your photos and your questions. The online consultation is free, and there is no rush.</p><WhatsAppButton lang={lang} /></div>
+    <p class="mt-8 text-sm text-muted">This page is general information and does not replace a medical consultation. Your plan depends on your examination and health history.</p>
+  </section>
+</Base>
