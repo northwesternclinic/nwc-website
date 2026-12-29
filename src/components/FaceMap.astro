@@ -1,0 +1,61 @@
+---
+// Tap an area of the drawn face to read what changes there. All texts are in the HTML, so search engines and AI tools can read them.
+import face from '../assets/face-map.svg?raw';
+import { site } from '../config/site';
+const areas = [
+  { t: 'Brows and temples', id: 'temporal-lift', x: 430, y: 238, d: 'Brows can drop with age. This can make the eyes look heavy or tired, even after a good night’s sleep.', o: 'Temporal lift, or a brow lift from inside the hairline for some patients' },
+  { t: 'Upper eyelids', id: 'upper-eyelids', x: 216, y: 280, d: 'Loose skin can fold over the eyelid. Some people notice it most when they put on eye make-up.', o: 'Upper eyelid surgery' },
+  { t: 'Under the eyes', id: 'lower-eyelids', x: 262, y: 340, d: 'Bags, hollows or loose skin can make you look tired when you aren’t. Lifting the cheek also moves this skin.', o: 'Lower eyelid surgery, often together with a facelift' },
+  { t: 'Cheeks', id: 'face', x: 358, y: 356, d: 'When the cheeks drop, the face can look flatter and the folds beside the nose look deeper. The folds usually soften, but they don’t disappear.', o: 'Deep plane facelift' },
+  { t: 'Jawline', id: 'face', x: 440, y: 452, d: 'Jowls form when the tissue along the jaw becomes loose. The jawline looks less clear, often from the side first.', o: 'Deep plane face and neck lift' },
+  { t: 'Neck', id: 'neck', x: 320, y: 566, d: 'Loose skin, bands or fullness under the chin can hide the line between your jaw and neck.', o: 'Deep plane neck lift' },
+];
+const wa = (t: string) => `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(`Hello, I'd like a free online consultation about my ${t.toLowerCase()}.`)}`;
+---
+<div class="fm" data-fm>
+  <div class="fm-face" role="group" aria-label="Areas of the face">
+    <Fragment set:html={face} />
+    {areas.map((a, i) => <button type="button" class="fm-dot" style={`left:${(a.x / 6.4).toFixed(1)}%;top:${(a.y / 7.2).toFixed(1)}%`} data-i={i} aria-pressed="false" aria-label={a.t}><i>{i + 1}</i></button>)}
+  </div>
+  <div class="fm-card" aria-live="polite">
+    <p data-hint hidden class="font-display text-xl text-ink">What bothers you most?<span class="mt-1 block font-sans text-base text-muted">Tap a number on the face.</span></p>
+    {areas.map((a, i) => <div data-p={i} class="fm-panel">
+      <p class="font-display text-xl text-ink">{a.t}</p>
+      <p class="mt-1 text-sm text-muted">{a.d}</p>
+      <p class="mt-2 text-sm text-ink"><b class="font-semibold">We may talk about:</b> {a.o}</p>
+      <a href={wa(a.t)} target="_blank" rel="noopener" class="mr-5 mt-2 inline-block text-sm font-medium text-wa underline">Ask Dr. Tolga about this</a><a href={`#${a.id}`} class="mt-2 inline-block text-sm text-navy underline">Read more below</a>
+    </div>)}
+  </div>
+</div>
+<style is:global>
+  .fm { width: 100%; max-width: 25rem; margin-inline: auto; }
+  .fm-face { position: relative; overflow: hidden; border-radius: 0.75rem; }
+  .fm-face svg { display: block; width: 100%; height: auto; }
+  .fm .fz { opacity: 0; transition: opacity 300ms ease; } .fm .fz.on { opacity: 0.42; }
+  .fm .fa { transition: opacity 300ms ease; } .fm[data-on] .fa:not(.on) { opacity: 0; }
+  .fm-dot { position: absolute; display: none; place-items: center; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+  .fm[data-ready] .fm-dot { display: grid; }
+  .fm-dot i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #c9a55c; background: #fbfaf6; color: #14243b; font: 600 13px/1 'Hanken Grotesk Variable', sans-serif; box-shadow: 0 1px 6px rgb(0 0 0 / 0.18); transition: transform 200ms ease, background-color 200ms ease; }
+  .fm-dot:hover i { transform: scale(1.12); }
+  .fm-dot[aria-pressed='true'] i { background: #14243b; color: #fbfaf6; transform: scale(1.15); }
+  .fm-card { padding-top: 1rem; } .fm[data-ready] .fm-card { min-height: 11.5rem; }
+  .fm-panel + .fm-panel { margin-top: 1.25rem; } .fm[data-ready] .fm-panel { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .fm * { transition: none !important; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fm]').forEach((fm) => {
+    const dots = fm.querySelectorAll<HTMLButtonElement>('.fm-dot');
+    const panels = fm.querySelectorAll<HTMLElement>('[data-p]');
+    const hint = fm.querySelector<HTMLElement>('[data-hint]')!;
+    const show = (i: string | null) => {
+      dots.forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.i === i)));
+      panels.forEach((p) => (p.hidden = p.dataset.p !== i));
+      fm.querySelectorAll('[data-z]').forEach((z) => z.classList.toggle('on', z.getAttribute('data-z') === i));
+      hint.hidden = i !== null;
+      fm.toggleAttribute('data-on', i !== null);
+    };
+    dots.forEach((d) => d.addEventListener('click', () => show(d.getAttribute('aria-pressed') === 'true' ? null : d.dataset.i!)));
+    fm.setAttribute('data-ready', '');
+    show(null);
+  });
+</script>

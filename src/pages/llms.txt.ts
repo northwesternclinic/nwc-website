@@ -10,6 +10,7 @@ export async function GET() {
     '',
     '## Key pages',
     `- [Dr. Tolga Aksan](${site.url}/doctor/): surgeon profile`,
+    `- [Deep plane facelift](${site.url}/deep-plane-facelift/): what it is, who it suits, recovery, risks and questions`,
     `- [Procedures](${site.url}/procedures/): all procedures`,
     `- [Patient journey](${site.url}/journey/): how it works`,
     `- [Reviews](${site.url}/reviews/): independent reviews on Trustpilot and Google`,
