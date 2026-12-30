@@ -5,6 +5,7 @@ import heroPortrait from '../../assets/dr-aksan-portrait.jpg';
 import { type Lang } from '../../i18n';
 import ContactForm from '../ContactForm.astro';
 import TrustpilotWidget from '../TrustpilotWidget.astro';
+import FaceliftWeek from '../FaceliftWeek.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -43,9 +44,12 @@ const facts = [
         <p class="mb-8 mt-4 text-muted">Let us know how we can help and the clinic will get back to you.</p>
         <ContactForm lang={lang} />
       </div>
-      <dl class="self-start border-t border-ink md:col-span-4 md:col-start-9 md:mt-3">
-        {facts.map(([k, v]) => <div class="flex justify-between gap-6 border-b border-line py-5 md:flex-col md:gap-1"><dt class="text-sm text-muted">{k}</dt><dd class="text-right text-ink md:text-left md:text-lg">{v}</dd></div>)}
-      </dl>
+      <div class="order-first self-start md:order-none md:col-span-4 md:col-start-9 md:mt-3">
+        <dl class="border-t border-ink">
+          {facts.map(([k, v]) => <div class="flex justify-between gap-6 border-b border-line py-5 md:flex-col md:gap-1"><dt class="text-sm text-muted">{k}</dt><dd class="text-right text-ink md:text-left md:text-lg">{v}</dd></div>)}
+        </dl>
+        <div class="mt-10"><FaceliftWeek /></div>
+      </div>
     </div>
   </div>
 </section>

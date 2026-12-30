@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import CareTimeline from '../components/CareTimeline.astro';
+import { site } from '../config/site';
+const picks = [
+  ['smoke', 'I smoke or vape', 'I smoke or vape'],
+  ['hrt', 'I take HRT', 'I take HRT'],
+  ['jab', 'I use a weight-loss injection', 'I use a weight-loss injection'],
+  ['filler', 'I have filler in my face', 'I have filler in my face'],
+];
+const groups = [
+  { g: 'Before you travel', items: [
+    { b: 's', n: -28, r: '4 weeks before', if: 'smoke', t: 'Stop smoking, vaping and all nicotine', d: 'Nicotine reduces the blood supply your skin needs to heal.' },
+    { b: 's', n: -21, r: '3 weeks before', if: 'hrt', t: 'Stop HRT', d: 'Tell us first and speak to the doctor who prescribes it.' },
+    { b: 's', n: -21, r: '3 weeks before', if: 'jab', t: 'Stop your weight-loss injection', d: 'This includes Ozempic, Wegovy and Mounjaro. Tell us first and speak to the doctor who prescribes it. If you use it for diabetes, don’t stop it on your own.' },
+    { b: 's', n: -14, r: '2 weeks before, or earlier', if: 'filler', t: 'Last date to dissolve filler', d: 'Not everyone needs this. If Dr. Tolga recommends it, the earlier the better.' },
+    { b: 's', n: -14, r: '2 weeks before', t: 'Stop vitamins and herbal supplements', d: 'Colour your hair by now, and stop sunbathing and sunbeds. Don’t stop any other prescribed medicine yourself. Ask us first.' },
+    { b: 's', n: -7, r: '1 week before', t: 'Stop alcohol', d: 'Please don’t start again until two weeks after surgery.' },
+    { b: 's', n: -2, r: '2 days before', t: 'Pack your bag', d: 'Bring loose clothes that open at the front. Keep your medicines in your hand luggage.' },
+  ] },
+  { g: 'In Istanbul', items: [
+    { b: 's', n: -1, r: 'The day before', t: 'Arrive and have your tests', d: 'We meet you at the airport and take you straight to the hospital.' },
+    { b: 's', n: 0, r: 'Day of surgery', t: 'Meet Dr. Tolga, then surgery', d: 'You agree the final plan together in the morning.' },
+    { b: 's', n: 1, r: 'The next day', t: 'Move to the medical hotel', d: 'If Dr. Tolga is happy with how you are.' },
+    { b: 's', n: 3, r: '3 days after', t: 'Swelling is usually at its peak', d: 'You may look worse before you look better. This is normal. Rest, eat soft food and take short walks.' },
+    { b: 'c', n: 0, r: 'The day before you fly', if: 'dissolve', t: 'Your last check-up', d: 'Dr. Tolga looks at your healing and changes your tapes.' },
+    { b: 'c', n: 0, r: 'The day before you fly', if: 'remove', t: 'Your last check-up and stitches out', d: 'Dr. Tolga looks at your healing, takes out your stitches and changes your tapes. You stay in Istanbul about five days longer for this.' },
+    { b: 'c', n: 1, r: 'The day after your check-up', t: 'Fly home', d: 'Only if Dr. Tolga has examined you and agrees.' },
+  ] },
+  { g: 'Back to normal life', items: [
+    { b: 's', n: 14, r: '2 weeks after', t: 'Driving', d: 'Many people can drive after 10 to 14 days.' },
+    { b: 's', n: 21, r: '3 weeks after', t: 'Desk work', d: 'Most people need two to three weeks.' },
+    { b: 's', n: 56, r: '8 weeks after', t: 'Make-up, including eyes', d: 'Only on healed skin.' },
+    { b: 's', n: 56, r: '8 weeks after', t: 'Light exercise', d: 'Start with brisk or longer walks. Short, gentle walks are fine from the first days.' },
+    { b: 's', n: 84, r: '12 weeks after', t: 'Swimming, sauna and hot tub' },
+    { b: 's', n: 84, r: '12 to 18 weeks after', t: 'Weight training and harder exercise', d: 'Dr. Tolga decides when you are ready.' },
+    { b: 's', n: 183, r: '6 months after', t: 'Colouring your hair' },
+    { b: 's', n: 365, r: '1 year after', t: 'Your one-year review', d: 'Dr. Tolga looks at your result with you.' },
+  ] },
+] as any;
+---
+<Base lang="en" title="Plan Your Facelift Trip | North Western Clinic" description="Choose a surgery date and see your facelift trip to Istanbul day by day: how to prepare, when you fly and when you can go back to work." path="/plan-your-trip/">
+  <section class="wrap py-14 md:py-20" data-plan="trip" data-wa={site.whatsappNumber}>
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5" data-ctl><div class="md:sticky md:top-28">
+        <p class="eyebrow">Trip planner</p>
+        <h1 class="mt-4 !text-5xl md:!text-6xl">Plan your facelift trip</h1>
+        <p class="mt-5 text-muted">Choose the day you have in mind for surgery. We show you what usually happens and when.</p>
+        <label class="mt-8 block text-sm font-semibold text-ink">Surgery date<input data-surgery type="date" class="dt font-normal" /></label>
+        <p data-near hidden class="mt-4 rounded-md bg-navy-100 p-4 text-sm text-ink">This is less than four weeks away. Message us before you book anything, so we can check there is enough time to prepare safely.</p>
+        <fieldset class="mt-7"><legend class="text-sm font-semibold text-ink">Tick what applies to you</legend>
+          <div class="mt-2 grid gap-2">{picks.map(([k, l, say]) => <label class="pick"><input type="checkbox" data-pick={k} data-say={say} /><span>{l}</span></label>)}</div>
+        </fieldset>
+        <fieldset class="mt-6"><legend class="text-sm font-semibold text-ink">Which stitches would you like?</legend>
+          <div class="mt-2 grid gap-2">
+            <label class="pick"><input type="radio" name="st1" value="dissolve" data-stitches checked /><span>Dissolvable <span class="block text-sm text-muted">They go away by themselves</span></span></label>
+            <label class="pick"><input type="radio" name="st1" value="remove" data-stitches /><span>Not dissolvable <span class="block text-sm text-muted">Dr. Tolga takes them out before you fly, so you stay longer</span></span></label>
+          </div>
+        </fieldset>
+        <details class="mt-5"><summary class="cursor-pointer text-navy underline">I have a wedding or special event</summary>
+          <label class="mt-3 block text-sm font-semibold text-ink">Date of the event<input data-event type="date" class="dt font-normal" /></label>
+          <p data-event-note hidden aria-live="polite" class="mt-3 rounded-md bg-navy-100 p-4 text-sm text-ink"></p>
+        </details>
+        <a data-send href={`https://wa.me/${site.whatsappNumber}`} target="_blank" rel="noopener" class="mt-7 flex w-full items-center justify-center rounded-md bg-wa px-6 py-3.5 font-medium text-white">Send my date on WhatsApp</a>
+        <button data-print type="button" class="mt-3 w-full rounded-md border border-ink px-6 py-3 font-medium text-ink">Print my plan</button>
+        <p class="mt-4 text-sm text-muted">This is a guide, not a booking. Please agree the date with us before you buy your flight. We don’t save anything you choose here.</p>
+      </div></div>
+      <div class="md:col-span-6 md:col-start-7">
+        <CareTimeline groups={groups} />
+        <p class="rounded-md bg-paper p-5 text-sm text-muted">The <a class="text-navy underline" href="https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/advice/cosmetic-surgery-abroad/">NHS advises</a> waiting 7 to 10 days after facial surgery before you fly. If you would like more time, you can book extra nights. Tell us about every medicine you take. Your healing decides these dates, not the calendar.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  // Date chosen in the box on the homepage or the Journey page.
+  try {
+    const d = sessionStorage.getItem('surgery-date');
+    const input = document.querySelector<HTMLInputElement>('[data-surgery]');
+    if (d && input) { input.value = d; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    sessionStorage.removeItem('surgery-date');
+  } catch {}
+</script>

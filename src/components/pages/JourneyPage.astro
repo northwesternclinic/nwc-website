@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FaceliftWeek from '../FaceliftWeek.astro';
 import WhatsAppButton from '../WhatsAppButton.astro';
 import { INFO_PAGES, infoPagePath } from '../../lib/info-pages';
 import { JOURNEY } from '../../lib/journey';
@@ -40,6 +41,7 @@ const stayStyle = { hospital: 'bg-navy text-white', hotel: 'bg-navy-100 text-nav
         </a>
       ))}
     </nav>
+    <div class="mt-12"><FaceliftWeek wide /></div>
   </header>
 
   {j.chapters.map((c) => (
