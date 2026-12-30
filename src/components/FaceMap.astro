@@ -2,6 +2,8 @@
 // Tap an area of the drawn face to read what changes there. All texts are in the HTML, so search engines and AI tools can read them.
 import face from '../assets/face-map.svg?raw';
 import { site } from '../config/site';
+interface Props { base?: string }
+const { base = '' } = Astro.props;
 const areas = [
   { t: 'Brows and temples', id: 'temporal-lift', x: 430, y: 238, d: 'Brows can drop with age. This can make the eyes look heavy or tired, even after a good night’s sleep.', o: 'Temporal lift, or a brow lift from inside the hairline for some patients' },
   { t: 'Upper eyelids', id: 'upper-eyelids', x: 216, y: 280, d: 'Loose skin can fold over the eyelid. Some people notice it most when they put on eye make-up.', o: 'Upper eyelid surgery' },
@@ -23,7 +25,7 @@ const wa = (t: string) => `https://wa.me/${site.whatsappNumber}?text=${encodeURI
       <p class="font-display text-xl text-ink">{a.t}</p>
       <p class="mt-1 text-sm text-muted">{a.d}</p>
       <p class="mt-2 text-sm text-ink"><b class="font-semibold">We may talk about:</b> {a.o}</p>
-      <a href={wa(a.t)} target="_blank" rel="noopener" class="mr-5 mt-2 inline-block text-sm font-medium text-wa underline">Ask Dr. Tolga about this</a><a href={`#${a.id}`} class="mt-2 inline-block text-sm text-navy underline">Read more below</a>
+      <a href={wa(a.t)} target="_blank" rel="noopener" class="mr-5 mt-2 inline-block text-sm font-medium text-wa underline">Ask Dr. Tolga about this</a><a href={`${base}#${a.id}`} class="mt-2 inline-block text-sm text-navy underline">{base ? 'Read more' : 'Read more below'}</a>
     </div>)}
   </div>
 </div>
