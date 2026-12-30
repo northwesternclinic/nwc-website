@@ -13,7 +13,7 @@ The first days are often the hardest, because your face doesn’t look like you 
 
 <p><img src="/uploads/facelift-recovery-timeline.jpg" alt="Timeline of facelift recovery: days 1 to 3, days 4 to 7, week 2, weeks 3 to 6 and months 2 to 12" width="1254" height="940"></p>
 
-*A typical recovery. Yours may be faster or slower.*
+*A typical recovery. Yours may be faster or slower. You can also [move through each stage yourself](/facelift-recovery-timeline/).*
 
 ## What happens in the first week?
 
