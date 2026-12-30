@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import CareTimeline from '../components/CareTimeline.astro';
+const photos: [string, string] = ['How to take your photos', '/how-to-take-your-photos/'];
+const groups = [
+  { g: 'Your first weeks', items: [
+    { b: 's', n: 3, r: 'Days 3 to 4', t: 'Swelling is usually at its peak', d: 'You may look worse before you look better. Rest with your head raised, eat soft food and take short, gentle walks.' },
+    { b: 'c', n: 0, r: 'Your last check-up', if: 'dissolve', t: 'Your last check-up in Istanbul', d: 'Dr. Tolga looks at your healing and puts on fresh tapes. Your stitches dissolve by themselves.' },
+    { b: 'c', n: 0, r: 'Your last check-up', if: 'remove', t: 'Your last check-up and stitches out', d: 'Dr. Tolga looks at your healing, takes out your stitches and puts on fresh tapes.' },
+    { b: 'c', n: 0, r: 'Your check-up day', t: 'Start your arnica cream', d: 'Once a day, on every bruise and swelling. Never on your incisions.' },
+    { b: 'c', n: 0, r: 'Your check-up day', if: 'upper', t: 'Start the antibiotic cream on your upper eyelids', d: 'On your upper eyelid incisions only for now.' },
+    { b: 'c', n: 0, r: 'Your check-up day', t: 'Keep wearing your garment', d: 'Day and night, for three weeks from today.' },
+    { b: 'c', n: 1, r: 'When you get home', t: 'Send us your first photos', d: 'In daylight, with your normal camera and no filter.', link: photos },
+    { b: 'c', n: 7, r: '1 week after your check-up', t: 'Wash your hair and face', d: 'Gently. After washing, take off the tapes we put on at your check-up.' },
+    { b: 'c', n: 7, r: '1 week after your check-up', t: 'Antibiotic cream on all your incisions', d: 'Start once the tapes are off, twice a day.' },
+    { b: 'c', n: 7, r: '1 week after your check-up', t: 'Contact lenses', d: 'Open your eye by gently lifting the upper lid. Never pull your lower eyelid down. If you had upper eyelid surgery, ask your nurse first.' },
+    { b: 's', n: 14, r: '2 weeks after surgery', t: 'Send us new photos', link: photos },
+    { b: 's', n: 14, r: '2 weeks after surgery', t: 'Driving', d: 'If you can turn your head easily and your medicines don’t make you drowsy.' },
+  ] },
+  { g: 'Up to 6 weeks', items: [
+    { b: 's', n: 21, r: '3 weeks after surgery', t: 'Desk work', d: 'You can usually go back to sex around now too. Start slowly and stop if you feel pressure in your face.' },
+    { b: 's', n: 21, r: '3 weeks after surgery', t: 'HRT, weight-loss injections and supplements', d: 'If you stopped them for surgery, you can usually start again now. Ask the doctor who prescribes your injection about the dose, because you may need to start lower after a break.' },
+    { b: 's', n: 21, r: 'From 3 weeks after surgery', t: 'CO2 laser, red light therapy and Botox', d: 'Your skin must be healed first. Send us photos and wait for Dr. Tolga’s approval before you book.', link: photos },
+    { b: 'c', n: 21, r: '3 weeks after your check-up', t: 'Your garment can usually come off', d: 'Send us new photos first, so Dr. Tolga can check your healing.', link: photos },
+    { b: 's', n: 28, r: '4 weeks after surgery', t: 'Sleeping on your side' },
+    { b: 's', n: 30, r: 'Every month for a year', t: 'Send us your monthly photos', d: 'Dr. Tolga follows your healing with them.', monthly: 12, link: photos },
+    { b: 's', n: 42, r: '6 weeks after surgery', t: 'Exercise, earrings and the dentist', d: 'Running, the gym and heavy lifting. Some people can wear earrings or see the dentist from week 4. Don’t wait with an urgent tooth problem.' },
+  ] },
+  { g: 'Months 2 to 18', items: [
+    { b: 's', n: 56, r: '8 weeks after surgery', t: 'Make-up, including eyes', d: 'Only on healed skin. You can colour your hair between weeks 8 and 10.' },
+    { b: 's', n: 84, r: '12 weeks after surgery', t: 'Swimming, sauna and hot tub' },
+    { b: 's', n: 91, r: '3 months after surgery', t: 'Filler, microneedling and peels', d: 'Only if Dr. Tolga agrees.' },
+    { b: 's', n: 365, r: '1 year after surgery', t: 'Your one-year review', d: 'Dr. Tolga looks at your result with you.' },
+    { b: 's', n: 548, r: '18 months after surgery', t: 'Your scars are less sensitive to the sun', d: 'Until now, please keep them out of direct sun.' },
+  ] },
+] as any;
+// q = extra words people may type. No n = no fixed date.
+const ok = 'Send us photos first and wait for Dr. Tolga’s approval.';
+const asks: { t: string; r: string; b?: 's' | 'c'; n?: number; d?: string; q?: string }[] = [
+  { t: 'Short walks', r: 'From the first days', q: 'walking' },
+  { t: 'Wash my hair and face', r: '1 week after your check-up', b: 'c', n: 7, q: 'shampoo shower' },
+  { t: 'Wear contact lenses', r: '1 week after your check-up', b: 'c', n: 7, d: 'Lift your upper lid. Never pull the lower eyelid down.', q: 'contacts eyes' },
+  { t: 'Drive', r: '10 to 14 days after surgery', b: 's', n: 14, d: 'If you can turn your head easily and your medicines don’t make you drowsy.', q: 'driving car' },
+  { t: 'Drink alcohol', r: '2 weeks after surgery', b: 's', n: 14, d: 'Not with medicines that react with it.', q: 'wine beer drinking' },
+  { t: 'Go back to desk work', r: '2 to 3 weeks after surgery', b: 's', n: 21, q: 'job office working' },
+  { t: 'Have sex', r: '3 weeks after surgery', b: 's', n: 21, q: 'intimacy' },
+  { t: 'Start HRT again', r: '3 weeks after surgery', b: 's', n: 21, q: 'hormones patches gel' },
+  { t: 'Start my weight-loss injection again', r: '3 weeks after surgery', b: 's', n: 21, d: 'Ask your prescriber about the dose first.', q: 'ozempic wegovy mounjaro' },
+  { t: 'Take vitamins and supplements', r: '3 weeks after surgery', b: 's', n: 21, q: 'herbal collagen' },
+  { t: 'Have Botox', r: 'From 3 weeks after surgery', b: 's', n: 21, d: ok },
+  { t: 'Have CO2 laser', r: 'From 3 weeks after surgery', b: 's', n: 21, d: ok },
+  { t: 'Have red light therapy', r: 'From 3 weeks after surgery', b: 's', n: 21, d: ok, q: 'led mask' },
+  { t: 'Stop wearing my garment', r: '3 weeks after your check-up', b: 'c', n: 21, d: ok, q: 'compression' },
+  { t: 'Sleep on my side', r: '4 weeks after surgery', b: 's', n: 28, q: 'sleeping' },
+  { t: 'Wear earrings', r: '4 to 6 weeks after surgery', b: 's', n: 42, q: 'jewellery' },
+  { t: 'Go to the dentist', r: '4 to 6 weeks after surgery', b: 's', n: 42, d: 'Don’t wait with an urgent problem.', q: 'teeth tooth' },
+  { t: 'Exercise and go to the gym', r: '6 weeks after surgery', b: 's', n: 42, q: 'running sport lifting' },
+  { t: 'Wear make-up', r: '8 weeks after surgery', b: 's', n: 56, d: 'Eyes too, and only on healed skin.', q: 'makeup mascara foundation' },
+  { t: 'Colour my hair', r: '8 to 10 weeks after surgery', b: 's', n: 56, q: 'dye color' },
+  { t: 'Swim, or use a sauna or hot tub', r: '12 weeks after surgery', b: 's', n: 84, q: 'swimming pool sea steam' },
+  { t: 'Have filler, microneedling or a peel', r: '3 months after surgery', b: 's', n: 91, d: ok, q: 'peeling' },
+  { t: 'Use scar gel (ScarEx)', r: 'When every scab has fallen off', d: ok, q: 'scars silicone' },
+  { t: 'Put my scars in the sun', r: '18 months after surgery', b: 's', n: 548, q: 'sunbathing holiday sunbed' },
+];
+---
+<Base lang="en" title="Your Aftercare Calendar | North Western Clinic" description="Choose your surgery and check-up dates to see your facelift aftercare day by day." path="/your-aftercare-calendar/" noindex>
+  <section class="wrap py-14 md:py-20" data-plan="care">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5" data-ctl><div class="md:sticky md:top-28">
+        <p class="eyebrow">For our patients</p>
+        <h1 class="mt-4 !text-5xl md:!text-6xl">Your aftercare calendar</h1>
+        <p class="mt-5 text-muted">Choose your dates and see what to do each day, from your check-up to your first year.</p>
+        <label class="mt-8 block text-sm font-semibold text-ink">Date of your surgery<input data-surgery type="date" class="dt font-normal" /></label>
+        <fieldset class="mt-6"><legend class="text-sm font-semibold text-ink">Which stitches do you have?</legend>
+          <div class="mt-2 grid gap-2">
+            <label class="pick"><input type="radio" name="st2" value="dissolve" data-stitches checked /><span>Dissolvable <span class="block text-sm text-muted">They go away by themselves</span></span></label>
+            <label class="pick"><input type="radio" name="st2" value="remove" data-stitches /><span>Not dissolvable <span class="block text-sm text-muted">Dr. Tolga takes them out at your last check-up</span></span></label>
+          </div>
+          <p class="mt-2 text-sm text-muted">Not sure? Ask your nurse.</p>
+        </fieldset>
+        <label class="mt-5 block text-sm font-semibold text-ink">Date of your last check-up in Istanbul<input data-check type="date" class="dt font-normal" /></label>
+        <label class="pick mt-5"><input type="checkbox" data-pick="upper" /><span>I had upper eyelid surgery</span></label>
+        <p data-today hidden class="mt-5 rounded-md bg-navy-100 p-4 font-medium text-ink"></p>
+        <button data-ics type="button" class="mt-6 w-full rounded-md bg-navy px-6 py-3.5 font-medium text-white disabled:opacity-40">Add reminders to my phone</button>
+        <p data-done hidden class="mt-3 text-sm text-ink">Open the file <b>reminders.ics</b> to add everything to your calendar.</p>
+        <button data-print type="button" class="mt-3 w-full rounded-md border border-ink px-6 py-3 font-medium text-ink">Print my calendar</button>
+        <p class="mt-4 text-sm text-muted">We don’t save your dates.</p>
+      </div></div>
+      <div class="md:col-span-6 md:col-start-7">
+        <div class="mb-10 rounded-xl border-2 border-[#d64a40]/50 p-5"><p class="font-semibold text-ink">Get help straight away</p><p class="mt-1 text-sm text-muted">Sudden painful swelling, bleeding that won’t stop, trouble breathing, chest pain, a painful swollen leg or a change in your vision: call 999 or go to A&amp;E. Then tell your nurse.</p><p class="mt-3 text-sm text-muted"><b class="text-ink">Message your nurse the same day</b> about more redness or warmth, unusual discharge, a rash, fever or chills.</p></div>
+        <CareTimeline groups={groups} />
+        <div class="rounded-md bg-paper p-5 text-sm text-muted"><p><b class="text-ink">Scar gel (ScarEx):</b> wait until every scab has fallen off. Send us photos first, and start only when we say so.</p><p class="mt-3">Use only the creams we give you, and tell us about any allergies. If your nurse or Dr. Tolga tells you something different, follow that.</p></div>
+      </div>
+    </div>
+    <div class="mt-16 border-t border-line pt-12">
+      <h2>When can I…?</h2>
+      <label class="mt-5 block max-w-xl text-muted">Type what you want to do<input data-find type="search" placeholder="make-up, laser, swimming" class="dt" /></label>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {asks.map((a) => <li data-ask={`${a.t} ${a.q ?? ''}`.toLowerCase()} data-b={a.b} data-n={a.n} class="rounded-lg border border-line bg-white p-4"><p class="font-display text-lg text-ink">{a.t}</p><p class="text-sm font-medium text-clay">{a.r}</p><p data-askdate hidden class="mt-1 font-semibold text-navy"></p>{a.d && <p class="mt-1 text-sm text-muted">{a.d}</p>}</li>)}
+      </ul>
+      <p data-none hidden aria-live="polite" class="mt-6 rounded-md bg-navy-100 p-5 text-ink">We don’t have this in the list yet. Please ask your nurse before you try it.</p>
+    </div>
+  </section>
+</Base>
+<script>
+  // "When can I...?": the dates come from the calendar above.
+  const root = document.querySelector<HTMLElement>('[data-plan="care"]')!;
+  const cards = [...root.querySelectorAll<HTMLElement>('[data-ask]')];
+  const find = root.querySelector<HTMLInputElement>('[data-find]')!;
+  const skip = new Set(['when', 'can', 'the', 'my', 'start', 'again', 'use', 'have', 'to', 'do', 'go', 'wear', 'get', 'a', 'i']);
+  const clean = (t: string) => t.toLowerCase().replace(/[^a-z0-9 ]/g, ' ');
+  root.addEventListener('dates', (e) => {
+    const { s, c, has, today } = (e as CustomEvent).detail;
+    cards.forEach((el) => {
+      const out = el.querySelector<HTMLElement>('[data-askdate]')!;
+      const d = (el.dataset.b === 'c' ? c : s) + Number(el.dataset.n) * 864e5;
+      out.hidden = !has || !el.dataset.n;
+      if (!out.hidden) out.textContent = d <= today ? 'You have reached this date' : `From ${new Date(d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+    });
+  });
+  find.addEventListener('input', () => {
+    const q = clean(find.value).split(/\s+/).filter((w) => w && !skip.has(w));
+    let hits = 0;
+    cards.forEach((el) => { const text = clean(el.dataset.ask!); const show = q.every((w) => text.includes(w)); el.hidden = !show; if (show) hits++; });
+    root.querySelector<HTMLElement>('[data-none]')!.hidden = hits > 0;
+  });
+</script>
