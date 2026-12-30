@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+const cols = ['Swelling', 'Bruising', 'Numb or tight feeling', 'Scars'];
+const st = [
+  { s: 'Days 1–3', t: 'The hardest days', d: 'You feel pressure and tightness, and you may be sleepy. The two sides may not match yet.', do: ['Rest with your head raised', 'Short, gentle walks', 'Soft food'], l: [['Building up', 4], ['Strong', 4], ['Strong', 4], ['Fresh and covered', 4]] },
+  { s: 'Days 4–7', t: 'More energy', d: 'Swelling usually peaks around days three to four. One side may look fuller than the other.', do: ['Rest at the medical hotel, with nurses on site', 'Your last check-up with Dr. Tolga', 'We take your first photos'], l: [['Past its peak', 4], ['Strong', 4], ['Strong', 4], ['Fresh', 4]] },
+  { s: 'Week 2', t: 'Bruises start to fade', d: 'They often turn yellow before they go. Your cheeks and ears may feel numb, itchy or tingly.', do: ['Wash your hair and take off your tapes, one week after your check-up', 'Driving, often after 10 to 14 days', 'Send us photos when your tapes are off'], l: [['Going down', 3], ['Fading', 2], ['Common', 3], ['Closing', 3]] },
+  { s: 'Weeks 3–6', t: 'Your jawline looks clearer', d: 'Most people are back at a desk and seeing friends. You may still feel tight in the morning.', do: ['Desk work, after 2 to 3 weeks', 'Sleeping on your side, after about 4 weeks', 'Send us photos on day 20 and day 30'], l: [['Much less', 2], ['Usually gone', 1], ['Easing', 3], ['Often pink and firm', 3]] },
+  { s: 'Months 2–3', t: 'You look more like you', d: 'Your face looks and feels more like your own. Small areas can still be firm.', do: ['Make-up and light exercise from 8 weeks', 'Swimming, sauna and hot tub from 12 weeks', 'Weight training between 12 and 18 weeks, when Dr. Tolga agrees', 'Send us photos every month'], l: [['A little left', 1], ['Gone', 0], ['Easing', 2], ['Slowly softening', 2]] },
+  { s: 'Months 6–12', t: 'Your result settles', d: 'The contours are softer and scars are fading. At one year Dr. Tolga reviews your result with you.', do: ['Colour your hair from 6 months', 'Send us photos every month, up to one year', 'Keep your scars out of the sun for 18 months'], l: [['Settled', 0], ['Gone', 0], ['Usually gone', 1], ['Fading', 1]] },
+] as { s: string; t: string; d: string; do: string[]; l: [string, number][] }[];
+---
+<Base lang="en" title="Facelift Recovery Timeline | North Western Clinic" description="Move the slider to see how swelling, bruising, numbness and scars usually change in the first year after a facelift." path="/facelift-recovery-timeline/">
+  <section class="wrap py-14 md:py-20">
+    <p class="eyebrow">Recovery</p>
+    <h1 class="mt-4 max-w-3xl !text-5xl md:!text-6xl">How will I heal?</h1>
+    <p class="mt-5 max-w-xl text-lg text-muted">Move the slider from the first day to the first year.</p>
+    <div data-rt class="mt-10 rounded-2xl bg-navy p-6 text-white md:p-12">
+      <div data-ctl hidden>
+        <input type="range" min="0" max={st.length - 1} value="0" step="1" aria-label="Time after surgery" class="rt w-full" />
+        <div class="mt-3 flex justify-between text-xs text-white/70 md:text-sm">{st.map((x, i) => <button type="button" data-go={i} class="w-12 py-1 text-center leading-tight md:w-24"><span class="block md:inline">{x.s.split(' ')[0]}</span> <span>{x.s.split(' ')[1]}</span></button>)}</div>
+      </div>
+      {st.map((x, i) => <div data-s={i} class="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
+        <div>
+          <p class="text-gold">{x.s}</p>
+          <h2 class="mt-2 !text-4xl !text-white">{x.t}</h2>
+          <p class="mt-4 text-white/85">{x.d}</p>
+          <ul class="mt-6 space-y-2 border-l-2 border-gold pl-4">{x.do.map((y) => <li class="leading-snug">{y}</li>)}</ul>
+        </div>
+        <dl class="space-y-5">{x.l.map(([w, n], k) => <div>
+          <div class="flex justify-between gap-4"><dt class="text-white/75">{cols[k]}</dt><dd class="font-medium">{w}</dd></div>
+          <div aria-hidden="true" class="mt-2 grid grid-cols-4 gap-1.5">{[1, 2, 3, 4].map((j) => <i class:list={['h-2 rounded-full', j <= n ? 'bg-gold' : 'bg-white/15']}></i>)}</div>
+        </div>)}</dl>
+      </div>)}
+    </div>
+    <p class="mt-5 max-w-2xl text-sm text-muted">A simplified picture of a typical recovery, not a measurement. Everyone heals differently.</p>
+    <div class="mt-10 rounded-xl border border-gold bg-paper p-6"><p class="font-semibold text-ink">If something worries you, we are here</p><p class="mt-2 text-muted">Write to your post-op nurse straight away if you have any bleeding, or pain that doesn’t go away.</p><p class="mt-2 text-sm text-muted">Heavy bleeding, sudden painful swelling, trouble breathing, chest pain, a painful swollen leg or a change in your vision can’t wait for a message. In Istanbul, press your call button. At home, call 999 or go to A&amp;E first, then let your nurse know.</p></div>
+    <p class="mt-8"><a class="link-u" href="/blog/facelift-recovery-week-by-week-what-to-expect/">Read the full recovery guide</a></p>
+  </section>
+</Base>
+<style is:global>
+  .rt { -webkit-appearance: none; appearance: none; height: 44px; background: transparent; cursor: pointer; }
+  .rt::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: rgb(255 255 255 / 0.25); }
+  .rt::-moz-range-track { height: 6px; border-radius: 9px; background: rgb(255 255 255 / 0.25); }
+  .rt::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 50%; background: #c9a55c; border: 4px solid #fbfaf6; }
+  .rt::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #c9a55c; border: 4px solid #fbfaf6; }
+  [data-s][hidden] { display: none; }
+  [data-go].on { color: #fff; font-weight: 600; }
+</style>
+<script>
+  const r = document.querySelector<HTMLElement>('[data-rt]')!;
+  const inp = r.querySelector<HTMLInputElement>('input')!;
+  const show = () => {
+    r.querySelectorAll<HTMLElement>('[data-s]').forEach((e) => (e.hidden = e.dataset.s !== inp.value));
+    r.querySelectorAll<HTMLElement>('[data-go]').forEach((e) => { e.classList.toggle('on', e.dataset.go === inp.value); if (e.dataset.go === inp.value) inp.setAttribute('aria-valuetext', e.textContent!); });
+  };
+  r.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => { inp.value = b.dataset.go!; show(); }));
+  inp.addEventListener('input', show);
+  r.querySelector<HTMLElement>('[data-ctl]')!.hidden = false;
+  show();
+</script>
