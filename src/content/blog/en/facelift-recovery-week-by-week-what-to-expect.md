@@ -53,8 +53,8 @@ The [NHS says](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosme
 | Sleeping on your side | About 4 weeks |
 | Running, gym and heavy lifting | 6 weeks |
 | Make-up, including eyes | 8 weeks |
-| Hair colour | 8 to 10 weeks |
 | Swimming, sauna and hot tub | 12 weeks |
+| Hair colour | 6 months |
 
 *These are the times we give our own patients. Other surgeons may advise differently. Always check with Dr. Tolga first, because your healing decides, not the calendar.*
 
