@@ -5,6 +5,7 @@ import TrustStrip from './TrustStrip.astro';
 import Tagline from './Tagline.astro';
 import AboutDoctor from './AboutDoctor.astro';
 import ProcedureGrid from './ProcedureGrid.astro';
+import DeepPlaneFeature from './DeepPlaneFeature.astro';
 import Journey from './Journey.astro';
 import Reviews from './Reviews.astro';
 import Faq from './Faq.astro';
@@ -21,6 +22,6 @@ const faq = (await getEntry('faq', lang))!;
   title={'Dr. Tolga Aksan | Plastic Surgeon in Istanbul | North Western Clinic'}
   description={'Facial rejuvenation and body contouring with plastic surgeon Dr. Tolga Aksan in Istanbul. Free online consultation on WhatsApp.'}
   path={'/'} jsonLd={[clinicJsonLd(lang), physicianJsonLd(lang), faqJsonLd(faq.data.items)]}>
-  <Hero lang={lang} /><TrustStrip lang={lang} /><Tagline lang={lang} /><AboutDoctor lang={lang} /><ProcedureGrid lang={lang} />
+  <Hero lang={lang} /><TrustStrip lang={lang} /><Tagline lang={lang} /><AboutDoctor lang={lang} /><DeepPlaneFeature /><ProcedureGrid lang={lang} />
   <Journey lang={lang} /><Reviews lang={lang} /><Faq lang={lang} /><InstagramFeed lang={lang} /><ClosingCta lang={lang} />
 </Base>
