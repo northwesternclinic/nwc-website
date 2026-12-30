@@ -34,7 +34,7 @@ describe('build quality', () => {
     for (const [f, h] of htmls) {
       for (const [tag] of h.matchAll(/<script[^>]+src="([^"]+)"/g)) expect(tag, f).toMatch(/widget\.trustpilot\.com|challenges\.cloudflare\.com/); // Trustpilot widget and the Turnstile challenge
       expect(h, f).not.toMatch(/swedish|svenska|\/sv\//i);
-      if (!/dist\/(index|contact\/index|your-aftercare-calendar\/index|plan-your-trip\/index|journey\/index)\.html$/.test(f)) expect(h.replace(/<input[^>]*type="checkbox"[^>]*disabled[^>]*>|<input[^>]*disabled[^>]*type="checkbox"[^>]*>/g, ''), f).not.toMatch(/<form|<input/i); // markdown task lists render disabled checkboxes; the two calendars and the trip box on the Journey page have date fields that send and save nothing
+      if (!/dist\/(index|contact\/index|your-aftercare-calendar\/index|plan-your-trip\/index|journey\/index|facelift-recovery-timeline\/index)\.html$/.test(f)) expect(h.replace(/<input[^>]*type="checkbox"[^>]*disabled[^>]*>|<input[^>]*disabled[^>]*type="checkbox"[^>]*>/g, ''), f).not.toMatch(/<form|<input/i); // markdown task lists render disabled checkboxes; the two calendars and the trip box on the Journey page have date fields, and the recovery timeline a slider, that send and save nothing
       expect(h, f).not.toMatch(/dental|hair transplant|saç ekimi|obesity|gastric/i);
       expect(h, f).not.toContain('nortwestern');
     }
