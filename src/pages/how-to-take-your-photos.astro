@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+const shots = [
+  ['front', 'From the front', 'Look straight at the camera with a relaxed face.', ''],
+  ['side', 'Left side', 'Turn your whole body, not just your head.', ''],
+  ['side', 'Right side', 'The same again from the other side.', '-scale-x-100'],
+  ['eyes', 'Your eyes, close up', 'Eyes open and no make-up.', ''],
+];
+const tips = [
+  ['Face a window', 'Daylight shows your skin as it is. Avoid lamps above you.', 'M4 3h16v18H4zM12 3v18M4 12h16'],
+  ['Tie your hair back', 'We need to see your forehead, ears and neck.', 'M12 4a7 7 0 0 1 7 7v2a7 7 0 0 1-14 0v-2a7 7 0 0 1 7-7zM5 11c4 0 7-2 8-5M12 4V2'],
+  ['Phone at eye level', 'Ask someone to take it from about one metre away.', 'M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 19h2'],
+  ['No filter', 'Use your normal camera, with beauty mode off.', 'M4 7h4l2-3h4l2 3h4v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 3l18 18'],
+];
+const wa = `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent("Hello, I have my photos ready to send.")}`;
+---
+<Base lang="en" title="How to Take Your Photos | North Western Clinic" description="Four simple photos help Dr. Tolga understand your face. See which angles to take, how to use the light and what to avoid." path="/how-to-take-your-photos/">
+  <section class="wrap py-14 md:py-20">
+    <p class="eyebrow">Photo guide</p>
+    <h1 class="mt-4 max-w-3xl !text-5xl md:!text-6xl">How to take your photos</h1>
+    <p class="mt-5 max-w-xl text-lg text-muted">Four simple photos help Dr. Tolga understand your face. It takes about five minutes.</p>
+    <ol class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-6">
+      {shots.map(([img, t, d, c], i) => <li>
+        <div class="relative overflow-hidden rounded-xl bg-paper">
+          <img src={`/illustrations/photo/${img}.svg`} alt="" width="480" height="360" class={`aspect-[4/3] w-full object-cover ${c}`} />
+          <span class="absolute left-2 top-2 grid h-7 w-7 text-sm place-items-center rounded-full border-2 border-gold bg-ivory font-semibold text-navy">{i + 1}</span>
+        </div>
+        <h2 class="mt-4 !text-xl">{t}</h2><p class="mt-1 text-sm text-muted">{d}</p>
+      </li>)}
+    </ol>
+  </section>
+  <section class="bg-navy text-white">
+    <div class="wrap py-14 md:py-16">
+      <h2 class="!text-3xl !text-white">Four things that make a big difference</h2>
+      <ul class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {tips.map(([t, d, p]) => <li class="flex gap-4 lg:block">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-gold"><path d={p} /></svg>
+          <div><h3 class="!text-xl !text-white lg:mt-4">{t}</h3><p class="mt-1 text-sm text-white/75">{d}</p></div>
+        </li>)}
+      </ul>
+    </div>
+  </section>
+  <section class="wrap grid gap-10 py-14 md:grid-cols-2 md:py-20">
+    <div><h2 class="!text-3xl">Why no filter?</h2><p class="mt-4 text-muted">A filter hides the lines and shadows Dr. Tolga needs to see. The same is true after surgery, when your photos show us how you are healing.</p>
+      <p class="mt-4 text-muted">Your photos are private. We never use them on our website or social media without your written consent.</p></div>
+    <div class="rounded-xl bg-paper p-8"><p class="font-display text-2xl text-ink">Ready?</p><p class="mt-2 text-muted">Send all four together, and tell us what bothers you most.</p>
+      <a href={wa} target="_blank" rel="noopener" class="mt-6 inline-flex w-full items-center justify-center rounded-md bg-wa px-6 py-3.5 font-medium text-white">Send my photos on WhatsApp</a></div>
+  </section>
+</Base>
