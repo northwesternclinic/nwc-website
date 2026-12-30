@@ -5,30 +5,32 @@ const photos: [string, string] = ['How to take your photos', '/how-to-take-your-
 const groups = [
   { g: 'Your first weeks', items: [
     { b: 's', n: 3, r: 'Days 3 to 4', t: 'Swelling is usually at its peak', d: 'You may look worse before you look better. Rest with your head raised, eat soft food and take short, gentle walks.' },
-    { b: 'c', n: 0, r: 'Your last check-up', if: 'dissolve', t: 'Your last check-up in Istanbul', d: 'Dr. Tolga looks at your healing and puts on fresh tapes. Your stitches dissolve by themselves.' },
-    { b: 'c', n: 0, r: 'Your last check-up', if: 'remove', t: 'Your last check-up and stitches out', d: 'Dr. Tolga looks at your healing, takes out your stitches and puts on fresh tapes.' },
+    { b: 'c', n: 0, r: 'Your last check-up', if: 'dissolve', t: 'Your last check-up in Istanbul', d: 'Dr. Tolga looks at your healing and takes your photos and puts on fresh tapes. Your stitches dissolve by themselves.' },
+    { b: 'c', n: 0, r: 'Your last check-up', if: 'remove', t: 'Your last check-up and stitches out', d: 'Dr. Tolga looks at your healing, takes out your stitches, takes your photos and puts on fresh tapes.' },
     { b: 'c', n: 0, r: 'Your check-up day', t: 'Start your arnica cream', d: 'Once a day, on every bruise and swelling. Never on your incisions.' },
     { b: 'c', n: 0, r: 'Your check-up day', if: 'upper', t: 'Start the antibiotic cream on your upper eyelids', d: 'On your upper eyelid incisions only for now.' },
     { b: 'c', n: 0, r: 'Your check-up day', t: 'Keep wearing your garment', d: 'Day and night, for three weeks from today.' },
-    { b: 'c', n: 1, r: 'When you get home', t: 'Send us your first photos', d: 'In daylight, with your normal camera and no filter.', link: photos },
     { b: 'c', n: 7, r: '1 week after your check-up', t: 'Wash your hair and face', d: 'Gently. After washing, take off the tapes we put on at your check-up.' },
     { b: 'c', n: 7, r: '1 week after your check-up', t: 'Antibiotic cream on all your incisions', d: 'Start once the tapes are off, twice a day.' },
+    { b: 'c', n: 7, r: '1 week after your check-up', t: 'Send us your first photos', d: 'When your tapes are off, before you put on the cream. In daylight, with your normal camera and no filter.', link: photos },
     { b: 'c', n: 7, r: '1 week after your check-up', t: 'Contact lenses', d: 'Open your eye by gently lifting the upper lid. Never pull your lower eyelid down. If you had upper eyelid surgery, ask your nurse first.' },
-    { b: 's', n: 14, r: '2 weeks after surgery', t: 'Send us new photos', link: photos },
     { b: 's', n: 14, r: '2 weeks after surgery', t: 'Driving', d: 'If you can turn your head easily and your medicines don’t make you drowsy.' },
   ] },
   { g: 'Up to 6 weeks', items: [
+    { b: 's', n: 20, r: 'Day 20 after surgery', t: 'Send us new photos', link: photos },
     { b: 's', n: 21, r: '3 weeks after surgery', t: 'Desk work', d: 'You can usually go back to sex around now too. Start slowly and stop if you feel pressure in your face.' },
     { b: 's', n: 21, r: '3 weeks after surgery', t: 'HRT, weight-loss injections and supplements', d: 'If you stopped them for surgery, you can usually start again now. Ask the doctor who prescribes your injection about the dose, because you may need to start lower after a break.' },
     { b: 's', n: 21, r: 'From 3 weeks after surgery', t: 'CO2 laser, red light therapy and Botox', d: 'Your skin must be healed first. Send us photos and wait for Dr. Tolga’s approval before you book.', link: photos },
-    { b: 'c', n: 21, r: '3 weeks after your check-up', t: 'Your garment can usually come off', d: 'Send us new photos first, so Dr. Tolga can check your healing.', link: photos },
+    { b: 'c', n: 21, r: '3 weeks after your check-up', t: 'Your garment can usually come off', d: 'Ask your nurse first. Dr. Tolga looks at your photos and tells you if you can stop.', link: photos },
     { b: 's', n: 28, r: '4 weeks after surgery', t: 'Sleeping on your side' },
-    { b: 's', n: 30, r: 'Every month for a year', t: 'Send us your monthly photos', d: 'Dr. Tolga follows your healing with them.', monthly: 12, link: photos },
-    { b: 's', n: 42, r: '6 weeks after surgery', t: 'Exercise, earrings and the dentist', d: 'Running, the gym and heavy lifting. Some people can wear earrings or see the dentist from week 4. Don’t wait with an urgent tooth problem.' },
+    { b: 's', n: 30, r: 'Day 30, then every month for a year', t: 'Send us your monthly photos', d: 'Dr. Tolga follows your healing with them.', monthly: 12, link: photos },
+    { b: 's', n: 42, r: '6 weeks after surgery', t: 'Earrings and the dentist', d: 'Some people can wear earrings or see the dentist from week 4. Don’t wait with an urgent tooth problem.' },
   ] },
   { g: 'Months 2 to 18', items: [
     { b: 's', n: 56, r: '8 weeks after surgery', t: 'Make-up, including eyes', d: 'Only on healed skin.' },
+    { b: 's', n: 56, r: '8 weeks after surgery', t: 'Light exercise', d: 'Start with brisk or longer walks. Short, gentle walks are good for you from the first days.' },
     { b: 's', n: 84, r: '12 weeks after surgery', t: 'Swimming, sauna and hot tub' },
+    { b: 's', n: 84, r: '12 to 18 weeks after surgery', t: 'Weight training and harder exercise', d: 'Dr. Tolga decides when you are ready. Send us photos and ask before you start.' },
     { b: 's', n: 91, r: '3 months after surgery', t: 'Filler, microneedling and peels', d: 'Only if Dr. Tolga agrees.' },
     { b: 's', n: 183, r: '6 months after surgery', t: 'Colouring your hair' },
     { b: 's', n: 365, r: '1 year after surgery', t: 'Your one-year review', d: 'Dr. Tolga looks at your result with you.' },
@@ -55,7 +57,8 @@ const asks: { t: string; r: string; b?: 's' | 'c'; n?: number; d?: string; q?: s
   { t: 'Sleep on my side', r: '4 weeks after surgery', b: 's', n: 28, q: 'sleeping' },
   { t: 'Wear earrings', r: '4 to 6 weeks after surgery', b: 's', n: 42, q: 'jewellery' },
   { t: 'Go to the dentist', r: '4 to 6 weeks after surgery', b: 's', n: 42, d: 'Don’t wait with an urgent problem.', q: 'teeth tooth' },
-  { t: 'Exercise and go to the gym', r: '6 weeks after surgery', b: 's', n: 42, q: 'running sport lifting' },
+  { t: 'Do light exercise', r: '8 weeks after surgery', b: 's', n: 56, d: 'Start with brisk or longer walks.', q: 'walking sport' },
+  { t: 'Do weight training or harder exercise', r: '12 to 18 weeks after surgery', d: 'Dr. Tolga decides when you are ready. Ask us before you start.', q: 'weights gym running lifting sport yoga pilates' },
   { t: 'Wear make-up', r: '8 weeks after surgery', b: 's', n: 56, d: 'Eyes too, and only on healed skin.', q: 'makeup mascara foundation' },
   { t: 'Colour my hair', r: '6 months after surgery', b: 's', n: 183, q: 'dye color' },
   { t: 'Swim, or use a sauna or hot tub', r: '12 weeks after surgery', b: 's', n: 84, q: 'swimming pool sea steam' },
@@ -88,7 +91,7 @@ const asks: { t: string; r: string; b?: 's' | 'c'; n?: number; d?: string; q?: s
         <p class="mt-4 text-sm text-muted">We don’t save your dates.</p>
       </div></div>
       <div class="md:col-span-6 md:col-start-7">
-        <div class="mb-10 rounded-xl border-2 border-[#d64a40]/50 p-5"><p class="font-semibold text-ink">Get help straight away</p><p class="mt-1 text-sm text-muted">Sudden painful swelling, bleeding that won’t stop, trouble breathing, chest pain, a painful swollen leg or a change in your vision: call 999 or go to A&amp;E. Then tell your nurse.</p><p class="mt-3 text-sm text-muted"><b class="text-ink">Message your nurse the same day</b> about more redness or warmth, unusual discharge, a rash, fever or chills.</p></div>
+        <div class="mb-10 rounded-xl border border-gold bg-paper p-5"><p class="font-display text-xl text-ink">If something worries you, we are here</p><p class="mt-2 text-muted">Write to your post-op nurse straight away if you have any bleeding, or pain that doesn’t go away. Message us the same day about more redness or warmth, unusual discharge, a rash, fever or chills.</p><p class="mt-3 text-sm text-muted">Heavy bleeding, sudden painful swelling, trouble breathing, chest pain, a painful swollen leg or a change in your vision can’t wait for a message. Call 999 or go to A&amp;E first, then let your nurse know.</p></div>
         <CareTimeline groups={groups} />
         <div class="rounded-md bg-paper p-5 text-sm text-muted"><p><b class="text-ink">Scar gel (ScarEx):</b> wait until every scab has fallen off. Send us photos first, and start only when we say so.</p><p class="mt-3">Use only the creams we give you, and tell us about any allergies. If your nurse or Dr. Tolga tells you something different, follow that.</p></div>
       </div>
