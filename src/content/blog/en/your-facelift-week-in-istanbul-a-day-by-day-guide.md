@@ -46,7 +46,7 @@ We take you to your follow-up appointment. Dr. Tolga opens your tapes, checks ho
 
 ## Sunday: you fly home
 
-A driver takes you to the airport. Ask your airline for assistance in advance, and let someone else lift your bag. Your nurse stays in touch for 12 months and will ask for your first photos soon after you get home.
+A driver takes you to the airport. Ask your airline for assistance in advance, and let someone else lift your bag. Your nurse stays in touch for 12 months and will ask for your first photos when your tapes come off, about a week after your check-up.
 
 ## What is included, and what isn’t?
 

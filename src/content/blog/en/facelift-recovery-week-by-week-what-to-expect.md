@@ -33,7 +33,7 @@ About one week after your final check-up, you can gently wash your hair and face
 
 Your jawline and neck start to look clearer as the swelling eases. Most people are back at a desk and seeing friends. You may still feel tight, especially in the morning or when you turn your head.
 
-You wear your compression garment day and night at first. At the end of week three you send us new photos, and Dr. Tolga decides whether you still need it at night.
+You wear your compression garment day and night for three weeks after your check-up in Istanbul. Then Dr. Tolga looks at your photos and tells you if you can stop.
 
 ## When will I see the final result?
 
@@ -96,7 +96,7 @@ Yes, many people feel low or unsure in the first days. It usually passes as the 
 
 ### Who looks after me once I am back in the UK?
 
-Your nurse stays in touch for 12 months. We ask for photos when you get home, at weeks two and three, and then every month, and Dr. Tolga reviews them. We don’t have a clinic in the UK, so in an emergency always call 999 first, then let us know.
+Your nurse stays in touch for 12 months. We take your photos at your check-up. Then we ask for new ones when your tapes come off, on day 20, on day 30 and every month for a year. Dr. Tolga reviews them. We don’t have a clinic in the UK, so in an emergency always call 999 first, then let us know.
 
 ## Talk to Dr. Tolga about your facelift
 
