@@ -1,0 +1,25 @@
+---
+import { existsSync } from 'node:fs';
+import { getCollection } from 'astro:content';
+import { topicBySlug } from '../../lib/blog-topics';
+import { type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const posts = (await getCollection('blog', (e) => e.id.startsWith(`${lang}/`) && !e.data.draft)).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const slug = (id: string) => id.split('/')[1];
+const thumb = (p: (typeof posts)[number]) => existsSync(`public/blog-covers/${slug(p.id)}.svg`) ? `/blog-covers/${slug(p.id)}.svg` : p.data.image ?? p.body?.match(/\/uploads\/[^\s"')]+/)?.[0];
+---
+<section class="section border-t border-line" aria-labelledby="lp-h">
+  <div class="wrap">
+    <div data-reveal class="flex flex-wrap items-end justify-between gap-6">
+      <div><p class="eyebrow">From our blog</p><h2 id="lp-h" class="mt-4">Honest answers before you decide</h2></div>
+      <a href="/blog/" class="link-u">All articles</a>
+    </div>
+    <ul class="mt-12 grid gap-8 md:grid-cols-3">
+      {posts.map((p) => <li data-reveal><a href={`/blog/${slug(p.id)}/`} class="group flex items-center gap-4 md:block">
+        {thumb(p) && <img src={thumb(p)} alt="" width="480" height="360" loading="lazy" class="aspect-[4/3] w-28 shrink-0 rounded-lg object-cover md:w-full" />}
+        <span class="block md:mt-5"><span class="block text-sm text-muted">{topicBySlug(p.data.topic)?.label}</span><span class="mt-1 block font-display text-lg leading-snug text-navy group-hover:underline md:text-2xl">{p.data.title}</span></span>
+      </a></li>)}
+    </ul>
+  </div>
+</section>
