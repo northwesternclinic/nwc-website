@@ -70,7 +70,7 @@ You can ask, but please be careful with what a perfect photo tells you. It shows
 - **Wait before using a scar gel.** We give you silicone gel, and most patients start it 3 to 5 weeks after surgery. Send us photos first, so Dr. Tolga can say yes.
 - **Keep them out of the sun.** We advise 18 months, with a wide-brimmed hat. Once they have healed, use SPF 50+.
 - **Don’t pick scabs** or scrub the area.
-- **Wait for make-up and hair colour.** We advise 8 weeks for make-up and 8 to 10 weeks for hair colour.
+- **Wait for make-up and hair colour.** We advise 8 weeks for make-up and 6 months for hair colour.
 
 ## Frequently asked questions
 
