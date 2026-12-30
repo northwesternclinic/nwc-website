@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+// A summary of our written Revision and Aftercare Policy (December 2026). Keep the two in step.
+const steps = [
+  ['Before you fly', 'Dr. Tolga opens your tapes and checks your healing. If he sees a sign of an urgent problem, you stay with us until he is sure.'],
+  ['When you are home', 'Your nurse stays in touch for 12 months and asks for photos. Dr. Tolga looks at them.'],
+  ['If you need us again', 'If a problem caused by your surgery can’t be managed from a distance, we bring you back to Istanbul.'],
+];
+const cover = [
+  ['A complication while you are in Istanbul', 'The hospital treatment you need'],
+  ['Dr. Tolga says you can’t fly yet', 'Extra hotel nights and your new flight'],
+  ['You come back because of a problem caused by your surgery', 'Flight, hotel and treatment'],
+  ['Dr. Tolga decides you need a revision', 'Flight, hotel and surgery'],
+];
+const not = [
+  'Treatment in your home country, or medical transport there',
+  'An accident or illness that isn’t related to your surgery',
+  'Wanting a tighter or different result',
+  'Problems mainly caused by smoking or by not following the aftercare advice',
+  'Extra nights you choose for yourself',
+];
+const qs = [
+  ['Who decides if I need a revision?', 'Dr. Tolga does. He looks at your photos, examines you if he needs to, and explains his reasons. Small differences between the two sides are normal and aren’t a revision.'],
+  ['How long do I wait for a revision?', 'Usually 6 to 12 months after face or body surgery, and 12 months after a nose job. Swelling can hide your real result until then. We treat urgent problems sooner.'],
+  ['What if the insurance doesn’t pay?', 'We still treat you. Your surgery includes a basic complication insurance, and we deal with the insurer ourselves.'],
+  ['Can I have more insurance?', 'Yes. We can arrange a higher package for you, at an extra cost. We also recommend your own travel insurance. Tell the insurer that you are travelling for surgery.'],
+];
+---
+<Base lang="en" title="If Something Goes Wrong After Surgery | North Western Clinic" description="Who looks after you, what we pay for and what isn’t covered if there is a problem after your surgery with us in Istanbul." path="/if-something-goes-wrong/">
+  <section class="wrap py-14 md:py-20">
+    <p class="eyebrow">Our promise</p>
+    <h1 class="mt-4 max-w-4xl !text-5xl md:!text-6xl">If something goes wrong, you are not on your own</h1>
+    <p class="mt-6 max-w-2xl text-lg text-ink">If Dr. Tolga confirms that a problem was caused by your surgery with us, it is our responsibility. We treat you in Istanbul and pay for your flight, hotel and treatment.</p>
+    <ol class="mt-14 grid gap-8 md:grid-cols-3">{steps.map(([t, d], i) => <li class="border-t-2 border-gold pt-5"><span class="font-display text-4xl text-clay/70">{i + 1}</span><h2 class="mt-2 !text-2xl">{t}</h2><p class="mt-2 text-muted">{d}</p></li>)}</ol>
+  </section>
+  <section class="bg-paper"><div class="wrap py-14 md:py-20">
+    <h2 class="!text-3xl md:!text-4xl">What we pay for, and what we don’t</h2>
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="rounded-xl bg-navy p-7 text-white md:p-9"><h3 class="!text-2xl !text-white">We pay</h3><dl class="mt-5 space-y-5">{cover.map(([a, b]) => <div class="border-t border-white/20 pt-4"><dt class="text-white/75">{a}</dt><dd class="mt-1 text-lg text-gold">{b}</dd></div>)}</dl></div>
+      <div class="rounded-xl border border-line bg-white p-7 md:p-9"><h3 class="!text-2xl">We don’t pay</h3><ul class="mt-5 space-y-4">{not.map((c) => <li class="border-t border-line pt-4 text-muted">{c}</li>)}</ul></div>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm text-muted">This is a summary. Ask us for the full written policy and read it before you book your flight. If your personal written agreement with us says something different, that agreement applies.</p>
+  </div></section>
+  <section class="wrap py-14 md:py-20">
+    <h2 class="!text-3xl md:!text-4xl">Questions people ask us</h2>
+    <dl class="mt-8 grid gap-x-14 gap-y-8 md:grid-cols-2">{qs.map(([q, a]) => <div class="border-t border-line pt-5"><dt class="text-lg font-semibold text-ink">{q}</dt><dd class="mt-2 text-muted">{a}</dd></div>)}</dl>
+    <div class="mt-14 rounded-xl border border-gold bg-paper p-6 md:p-8"><p class="font-semibold text-ink">If you feel unwell at home</p><p class="mt-2 text-muted">For most worries, message your nurse and send a photo.</p><p class="mt-2 text-muted">Heavy bleeding, sudden painful swelling, trouble breathing, chest pain, a painful swollen leg or a change in your vision can’t wait for a message. Call 999 or go to A&amp;E first, then let us know, so we can speak to the doctors who see you.</p></div>
+    <div class="mt-14 flex flex-col items-start gap-5"><p class="font-display text-3xl text-ink">Ask us anything before you decide</p><WhatsAppButton lang="en" /><a class="link-u" href="/blog/what-if-something-goes-wrong-after-surgery-in-turkey/">Read the full answer on our blog</a></div>
+  </section>
+</Base>
