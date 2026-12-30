@@ -16,7 +16,7 @@ const steps = [
       <h2 class="!text-white md:col-span-8">{'From first message to recovery'}</h2>
     </div>
     <ol class="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-4">
-      {steps.map(([a, b], i) => <li data-reveal style={`--d:${i * 80}ms`} class="border-t border-white/25 pt-6"><span class="font-display text-5xl text-white">{String(i + 1).padStart(2, '0')}</span><h3 class="mt-6 text-2xl !text-white">{a}</h3><p class="mt-3 text-white/85">{b}</p></li>)}
+      {steps.map(([a, b], i) => <li data-reveal style={`--d:${i * 80}ms`} class="border-t border-white/25 pt-6"><span class="font-display text-5xl text-white">{String(i + 1).padStart(2, '0')}</span><h3 class="mt-6 text-2xl !text-white">{a}</h3><p class="mt-3 text-white/85">{b}</p>{i === 0 && <a href="/how-to-take-your-photos/" class="mt-4 inline-block border-b border-gold pb-1 text-white">How to take your photos</a>}</li>)}
     </ol>
   </div>
 </section>
