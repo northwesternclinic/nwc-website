@@ -1,0 +1,58 @@
+---
+// The usual facelift week. Choosing a surgery date turns "Day 1" into real dates. off = days from surgery.
+// The full plan is on /plan-your-trip/. Nothing is sent or stored on our side.
+const week: [string, string, number][] = [
+  ['Day 1', 'Arrive and have your tests', -1],
+  ['Day 2', 'Meet Dr. Tolga, then surgery', 0],
+  ['Day 3', 'Move to the medical hotel', 1],
+  ['Days 4 to 6', 'Rest, with nurses nearby', 2],
+  ['Day 7', 'Your last check-up', 5],
+  ['Day 8', 'Fly home, if Dr. Tolga agrees', 6],
+];
+interface Props { wide?: boolean } // wide: the days sit side by side on large screens
+const { wide = false } = Astro.props;
+---
+<div data-week class:list={['rounded-xl bg-navy p-6 text-white', wide && 'lg:p-10']}>
+  <div class:list={[wide && 'lg:flex lg:items-end lg:justify-between lg:gap-10']}>
+    <div>
+      <h2 class:list={['!text-2xl !text-white', wide && 'lg:!text-3xl']}>Your facelift week in Istanbul</h2>
+      <p class="mt-2 text-sm text-white/75">Choose a date and see your own week.</p>
+    </div>
+    <label class:list={['mt-4 block text-sm font-semibold', wide && 'lg:mt-0 lg:w-80 lg:shrink-0']}>When would you like your surgery?
+      <input data-week-date type="date" class="mt-2 block h-14 w-full rounded-md border-2 border-gold bg-white px-4 text-lg font-normal text-ink" />
+    </label>
+  </div>
+  <ol class:list={['mt-7 border-l-2 border-gold/60', wide && 'lg:mt-10 lg:grid lg:grid-cols-6 lg:gap-5 lg:border-l-0 lg:border-t-2']}>
+    {week.map(([d, t, off]) => <li class:list={['relative pb-4 pl-6 last:pb-0', wide && 'lg:pb-0 lg:pl-0 lg:pt-6']}><span aria-hidden="true" class:list={['absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-gold', wide && 'lg:-top-[7px] lg:left-0', off === 0 ? 'bg-gold' : 'bg-navy']}></span><span data-off={off} class="block text-sm text-gold">{d}</span><span class="block leading-snug">{t}</span></li>)}
+  </ol>
+  <div data-week-more hidden class:list={['mt-6', wide && 'lg:mt-9 lg:flex lg:items-center lg:gap-6']}>
+    <a href="/plan-your-trip/" class:list={['flex min-h-[52px] items-center justify-center rounded-md bg-gold px-6 py-3 text-center font-semibold text-navy transition-colors duration-300 ease-out [@media(hover:hover)]:hover:bg-white', wide && 'lg:px-8']}>See my full plan</a>
+    <p class:list={['mt-3 text-sm text-white/75', wide && 'lg:mt-0']}>How to prepare, and when you can work, drive and exercise again. A guide, not a booking.</p>
+  </div>
+</div>
+<style>
+  [data-week-more][hidden] { display: none; }
+</style>
+<script>
+  const DAY = 864e5;
+  const day = (t: number) => new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  document.querySelectorAll<HTMLElement>('[data-week]').forEach((box) => {
+    const input = box.querySelector<HTMLInputElement>('[data-week-date]')!;
+    const labels = [...box.querySelectorAll<HTMLElement>('[data-off]')].map((el) => ({ el, name: el.textContent! }));
+    const now = new Date();
+    input.min = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) + DAY).toISOString().slice(0, 10);
+    const show = () => {
+      const s = input.value ? Date.parse(input.value) : NaN;
+      const has = !Number.isNaN(s);
+      labels.forEach(({ el, name }) => {
+        const n = Number(el.dataset.off);
+        el.textContent = !has ? name : n === 2 ? `${day(s + 2 * DAY)} to ${day(s + 4 * DAY)}` : day(s + n * DAY);
+      });
+      box.querySelector<HTMLElement>('[data-week-more]')!.hidden = !has;
+      // The plan page opens with the same date. It stays in this browser tab and the plan page clears it.
+      try { if (has) sessionStorage.setItem('surgery-date', input.value); else sessionStorage.removeItem('surgery-date'); } catch {}
+    };
+    input.addEventListener('input', show);
+    show();
+  });
+</script>
