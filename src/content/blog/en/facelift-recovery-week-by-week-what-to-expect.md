@@ -7,7 +7,7 @@ topic: facelift-and-neck
 author: North Western Clinic
 draft: false
 ---
-**Most people need two to three weeks before they feel ready for desk work, six weeks before strenuous exercise and several months before the final result settles. Swelling usually peaks around days three to four, and bruising starts to fade in the second week. Everyone heals at their own pace, so use this guide as a map, not a deadline.**
+**Most people need two to three weeks before they feel ready for desk work, about eight weeks before light exercise and several months before the final result settles. Swelling usually peaks around days three to four, and bruising starts to fade in the second week. Everyone heals at their own pace, so use this guide as a map, not a deadline.**
 
 The first days are often the hardest, because your face doesn’t look like you yet. Knowing what is coming makes them easier.
 
@@ -51,9 +51,10 @@ The [NHS says](https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosme
 | Driving | 10 to 14 days, if you can turn your head easily and your medicines don’t make you drowsy |
 | Desk work | 2 to 3 weeks |
 | Sleeping on your side | About 4 weeks |
-| Running, gym and heavy lifting | 6 weeks |
 | Make-up, including eyes | 8 weeks |
+| Light exercise, such as brisk walking | 8 weeks |
 | Swimming, sauna and hot tub | 12 weeks |
+| Weight training and harder exercise | 12 to 18 weeks. Dr. Tolga decides when |
 | Hair colour | 6 months |
 
 *These are the times we give our own patients. Other surgeons may advise differently. Always check with Dr. Tolga first, because your healing decides, not the calendar.*
