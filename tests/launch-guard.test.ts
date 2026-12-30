@@ -21,7 +21,9 @@ describe('redirect rules file', () => {
 describe('launch guard', () => {
   it('no page is noindex or shows a draft/review notice', () => {
     for (const [f, h] of pages) {
-      expect(h, f).not.toMatch(/<meta name="robots"[^>]*noindex/);
+      // Aftercare calendar: for our own patients only, their nurse sends the link.
+      if (/your-aftercare-calendar/.test(f)) expect(h, f).toMatch(/<meta name="robots"[^>]*noindex/);
+      else expect(h, f).not.toMatch(/<meta name="robots"[^>]*noindex/);
       expect(h, f).not.toMatch(/pending professional review|profesyonel inceleme bekliyor/i);
     }
   });

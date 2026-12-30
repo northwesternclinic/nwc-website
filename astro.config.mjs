@@ -13,7 +13,7 @@ export default defineConfig({
   },
   integrations: [
     // lastmod = build date: the site is rebuilt and redeployed whenever content changes.
-    sitemap({ lastmod: new Date() }),
+    sitemap({ lastmod: new Date(), filter: (page) => !page.includes('/your-aftercare-calendar/') }) /* patients get that link from their nurse */,
     agentFiles(),
   ],
 });
