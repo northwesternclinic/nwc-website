@@ -1,0 +1,107 @@
+---
+// A list of dated steps. s = counted from surgery, c = counted from the check-up. All text is in the HTML, so it works without a date too.
+export type Step = { b: 's' | 'c'; n: number; r: string; t: string; d?: string; if?: string; link?: [string, string]; monthly?: number };
+interface Props { groups: { g: string; items: Step[] }[] }
+const { groups } = Astro.props;
+---
+{groups.map((g) => <div data-group class="mb-10">
+  <h2 class="!text-2xl text-clay">{g.g}</h2>
+  <ol class="mt-4 border-l-2 border-gold/50">
+    {g.items.map((s) => <li data-step data-b={s.b} data-n={s.n} data-if={s.if} data-monthly={s.monthly} class="relative pb-6 pl-7 last:pb-1">
+      <span data-dot aria-hidden="true" class:list={['absolute -left-[8px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-gold', s.b === 's' && s.n === 0 ? 'bg-gold' : 'bg-ivory']}></span>
+      <p class="text-sm font-medium text-clay"><span data-when>{s.r}</span><span data-next hidden class="ml-2 rounded-full bg-navy px-2.5 py-0.5 text-xs text-white">Next</span></p>
+      <p data-t class="font-display text-xl text-ink">{s.t}</p>
+      {s.d && <p data-d class="text-sm text-muted">{s.d}</p>}
+      {s.link && <a href={s.link[1]} class="mt-1 inline-block text-sm text-navy underline">{s.link[0]}</a>}
+    </li>)}
+  </ol>
+</div>)}
+<style is:global>
+  [data-step][hidden], [data-group][hidden], [data-plan] [hidden] { display: none; }
+  [data-step].past { opacity: 0.45; }
+  .pick { display: flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0.5rem 1rem; border: 1px solid #d9d4c7; border-radius: 0.5rem; background: #fff; cursor: pointer; }
+  .pick:has(:checked) { border-color: #14243b; background: #e8edf5; }
+  .pick input { width: 20px; height: 20px; accent-color: #14243b; flex-shrink: 0; }
+  .dt { width: 100%; height: 3.5rem; margin-top: 0.5rem; padding: 0 1rem; border: 1px solid rgb(20 36 59 / 0.4); border-radius: 0.375rem; background: #fff; font-size: 1.125rem; color: #1a1d24; }
+  @media print { header, footer, .fixed, [data-ctl], .no-print { display: none !important; } [data-step] { break-inside: avoid; } }
+</style>
+<script>
+  const DAY = 864e5;
+  const fmt = (t: number) => new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const iso = (t: number) => new Date(t).toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('[data-plan]').forEach((root) => {
+    const $ = <T extends HTMLElement>(q: string) => root.querySelector<T>(q);
+    const surgery = $<HTMLInputElement>('[data-surgery]')!;
+    const check = $<HTMLInputElement>('[data-check]');
+    const event = $<HTMLInputElement>('[data-event]');
+    const picks = [...root.querySelectorAll<HTMLInputElement>('[data-pick]')];
+    const steps = [...root.querySelectorAll<HTMLElement>('[data-step]')].map((el) => ({ el, when: el.querySelector<HTMLElement>('[data-when]')!, rel: el.querySelector('[data-when]')!.textContent! }));
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const care = root.dataset.plan === 'care';
+    let checkTouched = false;
+    const stitches = [...root.querySelectorAll<HTMLInputElement>('[data-stitches]')];
+    let list: { date: number; title: string; text: string; monthly: number }[] = [];
+    if (!care) surgery.min = iso(today + DAY);
+    const run = () => {
+      // Last check-up: day 5 after surgery, or day 10 when stitches have to be taken out.
+      const kind = stitches.find((x) => x.checked)?.value ?? 'dissolve';
+      const gap = kind === 'remove' ? 10 : 5;
+      const s = surgery.value ? Date.parse(surgery.value) : NaN;
+      const has = !Number.isNaN(s);
+      if (check && has) { check.min = iso(s + DAY); if (!checkTouched || !check.value || Date.parse(check.value) <= s) { check.value = iso(s + gap * DAY); checkTouched = false; } }
+      const c = check?.value ? Date.parse(check.value) : s + gap * DAY;
+      const on = new Set(picks.filter((p) => p.checked).map((p) => p.dataset.pick as string).concat(kind));
+      list = [];
+      let next = false;
+      const rows = steps.map((x) => ({ ...x, date: (x.el.dataset.b === 'c' ? c : s) + Number(x.el.dataset.n) * DAY }));
+      rows.forEach(({ el, when, rel, date }) => {
+        const show = !el.dataset.if || on.has(el.dataset.if);
+        el.hidden = !show;
+        when.textContent = has ? `${fmt(date)} · ${rel}` : rel;
+        el.classList.remove('past');
+        el.querySelector<HTMLElement>('[data-next]')!.hidden = true;
+        if (!show || !has) return;
+        list.push({ date, title: el.querySelector('[data-t]')!.textContent!, text: el.querySelector('[data-d]')?.textContent ?? '', monthly: Number(el.dataset.monthly ?? 0) });
+        if (care && date < today) el.classList.add('past');
+        else if (care && !next) { next = true; el.querySelector<HTMLElement>('[data-next]')!.hidden = false; }
+      });
+      // Steps move when the check-up moves, so keep every group in date order.
+      if (has) root.querySelectorAll('[data-group] ol').forEach((ol) => rows.filter((r) => r.el.parentElement === ol).sort((a, b) => a.date - b.date).forEach((r) => ol.append(r.el)));
+      root.dispatchEvent(new CustomEvent('dates', { detail: { s, c, has, today } }));
+      const near = $('[data-near]'); if (near) near.hidden = !has || s - today >= 28 * DAY;
+      const ev = $('[data-event-note]');
+      if (ev && event) {
+        const e = event.value ? Date.parse(event.value) : NaN;
+        ev.hidden = Number.isNaN(e);
+        if (!Number.isNaN(e)) { const last = e - 91 * DAY; ev.textContent = last <= today ? 'Your event is less than three months away. Surgery now may leave you with swelling on the day, so talk to us first.' : `Try to have surgery by ${fmt(last)}. This leaves about three months for swelling to settle.${has && s > last ? ' The date you chose is later than this.' : ''}`; }
+      }
+      const day = $('[data-today]');
+      if (day) { const n = Math.round((today - s) / DAY); day.hidden = !has || n < 0; day.textContent = n === 0 ? 'Today is your day of surgery.' : `Today is day ${n} after your surgery.`; }
+      root.querySelectorAll<HTMLButtonElement>('[data-ics]').forEach((b) => (b.disabled = !has));
+      const send = $<HTMLAnchorElement>('[data-send]');
+      if (send) {
+        const extra = picks.filter((p) => p.checked).map((p) => p.dataset.say).filter(Boolean);
+        send.href = `https://wa.me/${root.dataset.wa}?text=${encodeURIComponent((has ? `Hello, I'm thinking about facelift surgery around ${fmt(s)}. Is this date possible?` : "Hello, I'd like to plan a facelift trip to Istanbul.") + (extra.length ? `\n\nAbout me: ${extra.join(', ')}.` : ''))}`;
+      }
+    };
+    // Reminders file for the phone calendar. Titles stay discreet, because they can show on a lock screen.
+    const esc = (t: string) => t.replace(/([\\;,])/g, '\\$1').replace(/\n/g, '\\n');
+    $('[data-ics]')?.addEventListener('click', () => {
+      const d8 = (t: number) => iso(t).replaceAll('-', '');
+      const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, '');
+      const ev = list.filter((x) => x.date >= today || x.monthly).map((x, i) => ['BEGIN:VEVENT', `UID:${d8(x.date)}-${i}@northwesternclinic.com`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${d8(x.date)}`, `DTEND;VALUE=DATE:${d8(x.date + DAY)}`, ...(x.monthly ? [`RRULE:FREQ=MONTHLY;COUNT=${x.monthly}`] : []), `SUMMARY:${esc(x.title)}`, `DESCRIPTION:${esc(x.text)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(x.title)}`, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT']);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//North Western Clinic//Reminders//EN', ...ev.flat(), 'END:VCALENDAR'].join('\r\n')], { type: 'text/calendar' }));
+      a.download = 'reminders.ics';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      const done = $('[data-done]'); if (done) done.hidden = false;
+    });
+    $('[data-print]')?.addEventListener('click', () => window.print());
+    stitches.forEach((x) => x.addEventListener('input', () => (checkTouched = false)));
+    check?.addEventListener('input', () => (checkTouched = true));
+    root.addEventListener('input', (e) => { if (!(e.target as HTMLElement).matches('[data-find]')) run(); });
+    run();
+  });
+</script>
