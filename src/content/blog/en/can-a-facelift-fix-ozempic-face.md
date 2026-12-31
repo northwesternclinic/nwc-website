@@ -59,7 +59,7 @@ When your weight is steady. If you keep losing weight after a facelift, your ski
 
 There is no single rule for how long to wait. In [one published group](https://www.plasticsurgery.org/news/press-releases/facelift-surgery-after-massive-weight-loss-poses-challenges) of 22 patients who had a facelift after losing a lot of weight, everyone had been at a steady weight for at least six months.
 
-**With us:** send us your height, your weight now, your highest weight and how long you have been steady. If it is too early, Dr. Tolga tells you to wait. We would rather see you later than operate too soon.
+**With us:** your weight should be steady for at least three months before surgery. Send us your height, your weight now, your highest weight and how long you have been steady. If it is too early, Dr. Tolga tells you to wait. We would rather see you later than operate too soon.
 
 ## When do I stop my weight-loss injection?
 
