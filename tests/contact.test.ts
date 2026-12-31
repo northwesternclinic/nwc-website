@@ -145,5 +145,7 @@ describe('abuse protection', () => {
     expect(s).toContain('rate_limited');
     expect(s).toContain('Content-Security-Policy-Report-Only');
     expect(s).toContain('/api/csp-report');
+    expect(s).toContain('inlineScriptHashes'); // enforced CSP allows inline scripts by hash, not 'unsafe-inline'
+    expect(s).toContain('CSP_ENFORCE'); // kill switch
   });
 });

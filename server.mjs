@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, statSync, createReadStream } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { brotliCompressSync, gzipSync, constants as zc } from 'node:zlib';
 import { handleContact, createRateLimiter } from './server/contact.mjs';
@@ -106,30 +107,74 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
   'Content-Security-Policy': "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests",
 };
-// Stage 1 of a real CSP, report-only: nothing is blocked, the browser just reports what it would block (see /api/csp-report).
-// 'unsafe-inline' stays for now because pages use inline scripts; the allowed hosts are the third parties the site loads.
+// Content-Security-Policy for pages. Enforced since stage 2: instead of 'unsafe-inline', every inline <script> that is
+// actually in the built page gets its sha256 hash allowed (computed from the page when it is served, cached per file version),
+// so an injected script cannot run. 'unsafe-inline' stays for styles only (style="" attributes are used site-wide).
+// Kill switch: set CSP_ENFORCE=off in hPanel and restart to go back to report-only with the old permissive policy.
+const CSP_HOSTS = {
+  script: 'https://widget.trustpilot.com https://*.clarity.ms https://challenges.cloudflare.com',
+  connect: "https://*.clarity.ms https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com",
+  frame: 'https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com',
+};
+function pagePolicy(hashes) {
+  return [
+    "default-src 'self'",
+    `script-src 'self' ${hashes.map((h) => `'sha256-${h}'`).join(' ')} ${CSP_HOSTS.script}`,
+    "style-src 'self' 'unsafe-inline' https://widget.trustpilot.com",
+    "img-src 'self' data: https:",
+    "font-src 'self' data:",
+    "media-src 'self'",
+    `connect-src 'self' ${CSP_HOSTS.connect}`,
+    `frame-src ${CSP_HOSTS.frame}`,
+    "worker-src 'self' blob:",
+    "frame-ancestors 'self'", "base-uri 'self'", "form-action 'self'", "object-src 'none'", 'upgrade-insecure-requests',
+    'report-uri /api/csp-report',
+  ].join('; ');
+}
+// Old permissive policy, only used when the kill switch is on.
 const CSP_REPORT_ONLY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://widget.trustpilot.com https://*.clarity.ms https://challenges.cloudflare.com",
+  `script-src 'self' 'unsafe-inline' ${CSP_HOSTS.script}`,
   "style-src 'self' 'unsafe-inline' https://widget.trustpilot.com",
-  "img-src 'self' data: https:",
-  "font-src 'self' data:",
-  "media-src 'self'",
-  "connect-src 'self' https://*.clarity.ms https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com",
-  "frame-src https://widget.trustpilot.com https://*.trustpilot.com https://challenges.cloudflare.com",
-  "report-uri /api/csp-report",
+  "img-src 'self' data: https:", "font-src 'self' data:", "media-src 'self'",
+  `connect-src 'self' ${CSP_HOSTS.connect}`, `frame-src ${CSP_HOSTS.frame}`, 'report-uri /api/csp-report',
 ].join('; ');
+const CSP_ENFORCE = String(process.env.CSP_ENFORCE ?? 'on').toLowerCase() !== 'off';
+// Hashes of the executable inline scripts of a built page (JSON-LD data blocks and external scripts do not need one).
+function inlineScriptHashes(html) {
+  const out = new Set();
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = m[1];
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    const type = /\btype\s*=\s*["']?([^"'\s>]+)/i.exec(attrs)?.[1]?.toLowerCase();
+    if (type && type !== 'module' && type !== 'text/javascript') continue;
+    out.add(createHash('sha256').update(m[2], 'utf8').digest('base64'));
+  }
+  return [...out];
+}
+const pageCsp = new Map();
+function cspForPage(file) {
+  const st = statSync(file);
+  const hit = pageCsp.get(file);
+  if (hit && hit.mtime === st.mtimeMs) return hit.policy;
+  const policy = pagePolicy(inlineScriptHashes(readFileSync(file, 'utf8')));
+  pageCsp.set(file, { mtime: st.mtimeMs, policy });
+  return policy;
+}
+// `pageFile` is the built .html file being served (hashes are read from it); omit it for everything else.
 // The blog panel and login pages must never be framed, even by our own pages.
-function securityHeaders(pathname) {
+function securityHeaders(pathname, pageFile) {
   // Editor uploads are only ever embedded as images: an uploaded SVG/HTML opened directly gets no script rights.
   if (pathname.startsWith('/uploads/')) return { ...SECURITY_HEADERS, 'Content-Security-Policy': "sandbox; default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; media-src 'self'" };
-  return pathname.startsWith('/admin') || pathname.startsWith('/api/')
-    ? { ...SECURITY_HEADERS, 'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests", 'X-Frame-Options': 'DENY' }
-    : { ...SECURITY_HEADERS, 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy-Report-Only': CSP_REPORT_ONLY };
+  if (pathname.startsWith('/admin') || pathname.startsWith('/api/'))
+    return { ...SECURITY_HEADERS, 'Content-Security-Policy': "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests", 'X-Frame-Options': 'DENY' };
+  const base = { ...SECURITY_HEADERS, 'X-Frame-Options': 'SAMEORIGIN' };
+  if (!CSP_ENFORCE || !pageFile) return { ...base, 'Content-Security-Policy-Report-Only': CSP_REPORT_ONLY };
+  return { ...base, 'Content-Security-Policy': cspForPage(pageFile) };
 }
 
-function send(res, status, body, headers = {}) {
-  res.writeHead(status, { 'Cache-Control': 'no-store', ...securityHeaders(res.nwcPath || '/'), ...headers });
+function send(res, status, body, headers = {}, pageFile) {
+  res.writeHead(status, { 'Cache-Control': 'no-store', ...securityHeaders(res.nwcPath || '/', pageFile), ...headers });
   res.end(body);
 }
 
@@ -248,7 +293,7 @@ const server = createServer(async (req, res) => {
       const body = enc ? compressed(file, enc) : null;
       const vary = [isPage ? 'Accept' : '', COMPRESSIBLE.has(ext) ? 'Accept-Encoding' : ''].filter(Boolean).join(', ');
       res.writeHead(200, {
-        ...securityHeaders(url.pathname),
+        ...securityHeaders(url.pathname, isPage ? file : undefined),
         'Content-Type': TYPES[ext] || 'application/octet-stream',
         'Content-Length': body ? body.length : statSync(file).size,
         ...(enc ? { 'Content-Encoding': enc } : {}),
@@ -261,7 +306,7 @@ const server = createServer(async (req, res) => {
       return body ? res.end(body) : createReadStream(file).pipe(res);
     }
     const nf = join(ROOT, '404.html');
-    if (existsSync(nf)) return send(res, 404, readFileSync(nf), { 'Content-Type': 'text/html; charset=utf-8' });
+    if (existsSync(nf)) return send(res, 404, readFileSync(nf), { 'Content-Type': 'text/html; charset=utf-8' }, nf);
     send(res, 404, 'Not found', { 'Content-Type': 'text/plain' });
   } catch (e) {
     console.error('request error', e?.message);
