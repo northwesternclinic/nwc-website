@@ -12,10 +12,10 @@ export type InfoPage = {
   reviewLinks?: boolean;
 };
 
-export const RESULT_PHOTOS = [
+export const RESULT_PHOTOS: { file: string; alt: string; note?: string }[] = [
   { file: 'face-neck-lift-3-weeks', alt: 'Before and 3 weeks after a deep plane face and neck lift with lower blepharoplasty, 53-year-old patient' },
   { file: 'face-neck-lift-1-month-profile', alt: 'Profile view before and 1 month after a deep plane face and neck lift with upper and lower blepharoplasty and temporal lift, 58-year-old patient' },
-  { file: 'face-neck-lift-1-month-front', alt: 'Before and 1 month after a deep plane face and neck lift with lower blepharoplasty and temporal lift, 58-year-old patient' },
+  { file: 'face-neck-lift-6-weeks', alt: 'Before and 6 weeks after a deep plane face and neck lift with lower blepharoplasty and temporal lift, 58-year-old patient', note: 'The patient is wearing make-up in the after photo.' },
   { file: 'face-neck-lift-47-days', alt: 'Before and 47 days after a deep plane face and neck lift with temporal lift and upper and lower eyelid surgery, 56-year-old patient' },
 ];
 
