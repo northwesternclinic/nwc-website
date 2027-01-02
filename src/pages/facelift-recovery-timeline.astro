@@ -1,39 +1,95 @@
 ---
 import Base from '../layouts/Base.astro';
-const cols = ['Swelling', 'Bruising', 'Numb or tight feeling', 'Scars'];
-const st = [
-  { s: 'Days 1–3', t: 'The hardest days', d: 'You feel pressure and tightness, and you may be sleepy. The two sides may not match yet.', do: ['Rest with your head raised', 'Short, gentle walks', 'Soft food'], l: [['Building up', 4], ['Strong', 4], ['Strong', 4], ['Fresh and covered', 4]] },
-  { s: 'Days 4–7', t: 'More energy', d: 'Swelling usually peaks around days three to four. One side may look fuller than the other.', do: ['Rest at the medical hotel, with nurses on site', 'Your last check-up with Dr. Tolga', 'We take your first photos'], l: [['Past its peak', 4], ['Strong', 4], ['Strong', 4], ['Fresh', 4]] },
-  { s: 'Week 2', t: 'Bruises start to fade', d: 'They often turn yellow before they go. Your cheeks and ears may feel numb, itchy or tingly.', do: ['Wash your hair and take off your tapes, one week after your check-up', 'Driving, often after 10 to 14 days', 'Send us photos when your tapes are off'], l: [['Going down', 3], ['Fading', 2], ['Common', 3], ['Closing', 3]] },
-  { s: 'Weeks 3–6', t: 'Your jawline looks clearer', d: 'Most people are back at a desk and seeing friends. You may still feel tight in the morning.', do: ['Desk work, after 2 to 3 weeks', 'Sleeping on your side, after about 4 weeks', 'Send us photos on day 20 and day 30'], l: [['Much less', 2], ['Usually gone', 1], ['Easing', 3], ['Often pink and firm', 3]] },
-  { s: 'Months 2–3', t: 'You look more like you', d: 'Your face looks and feels more like your own. Small areas can still be firm.', do: ['Make-up and light exercise from 8 weeks', 'Swimming, sauna and hot tub from 12 weeks', 'Weight training between 12 and 18 weeks, when Dr. Tolga agrees', 'Send us photos every month'], l: [['A little left', 1], ['Gone', 0], ['Easing', 2], ['Slowly softening', 2]] },
-  { s: 'Months 6–12', t: 'Your result settles', d: 'The contours are softer and scars are fading. At one year Dr. Tolga reviews your result with you.', do: ['Colour your hair from 6 months', 'Send us photos every month, up to one year', 'Keep your scars out of the sun for 18 months'], l: [['Settled', 0], ['Gone', 0], ['Usually gone', 1], ['Fading', 1]] },
-] as { s: string; t: string; d: string; do: string[]; l: [string, number][] }[];
+const cols = ['Swelling', 'Bruising', 'Tightness', 'Numbness', 'Scars'];
+// s = label, m = short label on phones, l = word and level (0 to 4), pic = swelling, purple bruise, yellow bruise, scar, tape (opacity)
+type Stage = { s: string; m: string; t: string; d: string; eyes?: string; can: string[]; no: string[]; us: string; l: [string, number][]; pic: number[] };
+const st: Stage[] = [
+  { s: 'Days 1–3', m: 'D 1–3', t: 'The hardest days', d: 'Your face feels tight and full of pressure, and you may be sleepy. The two sides may not match yet.', eyes: 'Your eyelids may be puffy, and your eyes may feel dry or watery.',
+    can: ['Short, gentle walks', 'Soft food and plenty of water', 'Rest on your back with your head raised'], no: ['Bending, lifting or straining', 'Washing your hair or face'],
+    us: 'A private nurse looks after you first, then the hospital nurses. Dr. Tolga sees you the morning after surgery.', l: [['Building up', 4], ['Strong', 4], ['Strong', 4], ['Common', 4], ['Under tapes', 4]], pic: [0.8, 0.75, 0, 0, 1] },
+  { s: 'Days 4–7', m: 'D 4–7', t: 'More energy', d: 'Swelling usually peaks around days three to four, then slowly goes down. One side may look fuller than the other.', eyes: 'The puffiness around your eyes starts to ease.',
+    can: ['Walk a little more each day', 'Rest at the medical hotel, with nurses on site', 'Fly home, when Dr. Tolga agrees'], no: ['Taking off your tapes or garment', 'Sleeping on your side'],
+    us: 'At your last check-up, Dr. Tolga looks at your healing, changes your tapes and takes your first photos.', l: [['Past its peak', 4], ['Strong', 4], ['Strong', 4], ['Common', 4], ['Under tapes', 4]], pic: [0.7, 0.65, 0, 0, 1] },
+  { s: 'Week 2', m: 'W 2', t: 'Bruises start to fade', d: 'They often turn yellow before they go. They can also move down to your neck. Your cheeks and ears may itch or tingle.', eyes: 'Contact lenses are fine from one week after your check-up. If your upper eyelids were done, ask your nurse first.',
+    can: ['Wash your hair and face, one week after your check-up', 'Take off your tapes after that wash', 'Drive, often after 10 to 14 days'], no: ['Make-up', 'Alcohol, until two weeks after surgery'],
+    us: 'You send us photos when your tapes are off. We tell you when to start your cream.', l: [['Going down', 3], ['Turning yellow', 3], ['Common', 3], ['Common', 3], ['Closing', 4]], pic: [0.5, 0.15, 0.7, 0.95, 0] },
+  { s: 'Weeks 3–4', m: 'W 3–4', t: 'Your jawline looks clearer', d: 'Many people are back at a desk and seeing friends. You may still feel tight in the morning or when you turn your head.', eyes: 'Most bruises around the eyes are gone.',
+    can: ['Desk work, after 2 to 3 weeks', 'Have sex again, from about 3 weeks', 'Restart HRT, weight-loss injections and supplements, usually from 3 weeks. Ask your prescriber about the dose'], no: ['Sleeping on your side, until 4 weeks', 'Exercise'],
+    us: 'You send us photos on day 20 and day 30. Dr. Tolga tells you when your garment can come off, usually three weeks after your check-up.', l: [['Much less', 2], ['Almost gone', 1], ['Easing', 3], ['Common', 3], ['Pink and firm', 3]], pic: [0.3, 0, 0.25, 0.8, 0] },
+  { s: 'Weeks 5–7', m: 'W 5–7', t: 'Daily life feels normal again', d: 'Other people may not notice anything, but you still do. Small firm areas or lumps under the skin are common at this stage.',
+    can: ['Sleep on your side', 'Wear earrings and see your dentist, usually between weeks 4 and 6', 'Carry on with gentle walks'], no: ['Make-up, until 8 weeks', 'Brisk exercise, until 8 weeks'],
+    us: 'You send us photos every month, and Dr. Tolga looks at them.', l: [['A little left', 2], ['Usually gone', 0], ['Easing', 2], ['Easing', 3], ['Pink and firm', 3]], pic: [0.2, 0, 0, 0.65, 0] },
+  { s: 'Months 2–3', m: 'M 2–3', t: 'You look more like you', d: 'Your face looks and feels more like your own. Swelling can still come and go, often in the morning.',
+    can: ['Make-up, eyes too, from 8 weeks', 'Brisk walks and light exercise, from 8 weeks', 'Swimming, sauna and hot tub, from 12 weeks'], no: ['Weight training, until Dr. Tolga agrees (12 to 18 weeks)', 'Colouring your hair'],
+    us: 'You keep sending us monthly photos. Ask us before any filler, peel or laser.', l: [['A little left', 1], ['Gone', 0], ['Mostly gone', 1], ['Easing', 2], ['Slowly softening', 2]], pic: [0.1, 0, 0, 0.45, 0] },
+  { s: 'Months 4–6', m: 'M 4–6', t: 'The result starts to show', d: 'The contours are softer and your face moves naturally. Small numb areas near the ears can take longer.',
+    can: ['Weight training and harder exercise, when Dr. Tolga agrees', 'Filler, microneedling or a peel, only if Dr. Tolga agrees'], no: ['Colouring your hair, until 6 months', 'Sun on your scars'],
+    us: 'You keep sending us monthly photos.', l: [['Nearly settled', 1], ['Gone', 0], ['Usually gone', 0], ['Nearly gone', 1], ['Fading', 2]], pic: [0, 0, 0, 0.3, 0] },
+  { s: 'Months 7–12', m: 'M 7–12', t: 'Your result settles', d: 'This is the time to judge your result, not the first weeks.',
+    can: ['Colour your hair', 'Live as you normally do'], no: ['Direct sun on your scars, until 18 months'],
+    us: 'At one year, Dr. Tolga looks at your result with you.', l: [['Settled', 0], ['Gone', 0], ['Gone', 0], ['Usually gone', 0], ['Fading', 1]], pic: [0, 0, 0, 0.16, 0] },
+];
+const glance: [string, string[]][] = [
+  ['From the first days', ['Short, gentle walks']],
+  ['About 2 weeks', ['Washing your hair', 'Driving', 'Alcohol, if your medicines allow it']],
+  ['2 to 3 weeks', ['Desk work', 'Sex']],
+  ['4 to 6 weeks', ['Sleeping on your side', 'Earrings', 'The dentist']],
+  ['8 weeks', ['Make-up', 'Light exercise']],
+  ['12 weeks', ['Swimming', 'Sauna and hot tub']],
+  ['12 to 18 weeks', ['Weight training, when Dr. Tolga agrees']],
+  ['6 months', ['Colouring your hair']],
+];
+const both = (x: string) => `${x}<g transform="translate(640 0) scale(-1 1)">${x}</g>`;
+// soft edges, kept inside the face and neck
+const draw = ([a, b, c, d, e]: number[], i: number) => `<defs><filter id="sf${i}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="fc${i}"><path d="M320 146C394 146 436 200 435 286C434 344 424 388 402 424C394 437 388 448 386 458V560H254V458C252 448 246 437 238 424C216 388 206 344 205 286C204 200 246 146 320 146Z"/></clipPath></defs>` + `<g clip-path="url(#fc${i})"><g filter="url(#sf${i})">` + both(
+  `<g fill="#d9705f" opacity="${a}"><ellipse cx="392" cy="392" rx="38" ry="50" transform="rotate(18 392 392)" opacity=".75"/><ellipse cx="381" cy="326" rx="32" ry="11"/></g>`
+  + `<g fill="#6f4a7e" opacity="${b}"><ellipse cx="384" cy="327" rx="31" ry="9"/><ellipse cx="386" cy="436" rx="17" ry="24" transform="rotate(26 386 436)"/><ellipse cx="362" cy="520" rx="14" ry="24"/></g>`
+  + `<g fill="#c9a227" opacity="${c}"><ellipse cx="384" cy="329" rx="31" ry="10"/><ellipse cx="384" cy="440" rx="19" ry="26" transform="rotate(26 384 440)"/><ellipse cx="360" cy="524" rx="16" ry="28"/></g>`) + '</g></g>' + both(
+  `<g fill="none" stroke-linecap="round"><path d="M401 214C418 238 426 266 428 300C431 322 430 346 425 364" stroke="#b4472a" stroke-width="4" opacity="${d}"/><path d="M401 214C418 238 426 266 428 300C431 322 430 346 425 364" stroke="#fffdf8" stroke-width="15" opacity="${e}"/><path d="M401 214C418 238 426 266 428 300C431 322 430 346 425 364" stroke="#cfc3ae" stroke-width="2" stroke-dasharray="1 9" opacity="${e}"/></g>`);
+const keys = ([a, b, c, d, e]: number[]) => ([[a, '#e08d7c', 'Swelling'], [b, '#a07bb0', 'Bruising'], [c, '#d9b53f', 'Fading bruises'], [e, '#fffdf8', 'Tapes'], [d, '#cf5a3b', 'Scars']] as [number, string, string][]).filter(([n]) => n > 0).map(([, x, w]) => [x, w]);
 ---
-<Base lang="en" title="Facelift Recovery Timeline | North Western Clinic" description="Move the slider to see how swelling, bruising, numbness and scars usually change in the first year after a facelift." path="/facelift-recovery-timeline/">
+<Base lang="en" title="Facelift Recovery Timeline | North Western Clinic" description="Facelift and neck lift recovery, step by step. See swelling, bruising, numbness and scars from day one to one year, and what you can do when." path="/facelift-recovery-timeline/">
   <section class="wrap py-14 md:py-20">
-    <p class="eyebrow">Recovery</p>
-    <h1 class="mt-4 max-w-3xl !text-5xl md:!text-6xl">How will I heal?</h1>
-    <p class="mt-5 max-w-xl text-lg text-muted">Move the slider from the first day to the first year.</p>
-    <div data-rt class="mt-10 rounded-2xl bg-navy p-6 text-white md:p-12">
+    <p class="eyebrow">Face and neck surgery</p>
+    <h1 class="mt-4 max-w-3xl !text-5xl md:!text-6xl">How will my face heal after a facelift?</h1>
+    <p class="mt-5 max-w-2xl text-lg text-muted">Move the slider from the first day to the first year. This is for a face and neck lift, also with eyelid surgery or a temporal lift.</p>
+    <p class="mt-3 max-w-2xl text-muted">Planning body surgery? That recovery is different. <a class="link-u" href="/contact/">Ask us about yours</a>.</p>
+    <div data-rt class="mt-10 rounded-2xl bg-navy p-5 text-white md:p-12">
       <div data-ctl hidden>
-        <input type="range" min="0" max={st.length - 1} value="0" step="1" aria-label="Time after surgery" class="rt w-full" />
-        <div class="mt-3 flex justify-between text-xs text-white/70 md:text-sm">{st.map((x, i) => <button type="button" data-go={i} class="w-12 py-1 text-center leading-tight md:w-24"><span class="block md:inline">{x.s.split(' ')[0]}</span> <span>{x.s.split(' ')[1]}</span></button>)}</div>
+        <input type="range" min="0" max={st.length - 1} value="0" step="1" aria-label="Time after your facelift" class="rt w-full" />
+        <div class="mt-3 flex justify-between text-[11px] text-white/70 md:text-sm">{st.map((x, i) => <button type="button" data-go={i} aria-label={x.s} class="w-9 py-1 text-center leading-tight md:w-20"><span class="md:hidden">{x.m.split(' ')[0]}<br />{x.m.split(' ')[1]}</span><span class="hidden md:inline">{x.s}</span></button>)}</div>
       </div>
-      {st.map((x, i) => <div data-s={i} class="mt-10 grid gap-10 md:grid-cols-2 md:gap-14">
-        <div>
-          <p class="text-gold">{x.s}</p>
-          <h2 class="mt-2 !text-4xl !text-white">{x.t}</h2>
-          <p class="mt-4 text-white/85">{x.d}</p>
-          <ul class="mt-6 space-y-2 border-l-2 border-gold pl-4">{x.do.map((y) => <li class="leading-snug">{y}</li>)}</ul>
+      {st.map((x, i) => <div data-s={i} class="mt-8 md:mt-12">
+        <div class="grid gap-8 md:grid-cols-[17rem_1fr] md:gap-12">
+          <div class="mx-auto w-full max-w-[15rem] space-y-3 self-start md:max-w-none"><div class="relative w-full overflow-hidden rounded-xl border border-gold">
+            <img src="/illustrations/recovery-face.svg" alt={`Drawing of a face. ${x.s} after a facelift. Swelling: ${x.l[0][0].toLowerCase()}. Bruising: ${x.l[1][0].toLowerCase()}`} width="380" height="500" class="block h-auto w-full" />
+            <svg viewBox="130 60 380 500" aria-hidden="true" class="absolute inset-0 h-full w-full" set:html={draw(x.pic, i)} />
+          </div>
+          <ul class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-white/75">{keys(x.pic).map(([c, w]) => <li class="flex items-center gap-1.5"><svg aria-hidden="true" viewBox="0 0 10 10" class="h-2.5 w-2.5"><circle cx="5" cy="5" r="5" fill={c} /></svg>{w}</li>)}</ul></div>
+          <div>
+            <p class="text-gold">{x.s}</p>
+            <h2 class="mt-2 !text-4xl !text-white">{x.t}</h2>
+            <p class="mt-4 text-white/85">{x.d}</p>
+            {x.eyes && <p class="mt-3 text-white/85"><b class="font-semibold text-white">If your eyelids were done too:</b> {x.eyes}</p>}
+            <dl class="mt-7 grid gap-x-10 gap-y-4 sm:grid-cols-2">{x.l.map(([w, n], k) => <div>
+              <div class="flex justify-between gap-4"><dt class="text-white/75">{cols[k]}</dt><dd class="font-medium">{w}</dd></div>
+              <div aria-hidden="true" class="mt-2 grid grid-cols-4 gap-1.5">{[1, 2, 3, 4].map((j) => <i class:list={['h-2 rounded-full', j <= n ? 'bg-gold' : 'bg-white/15']}></i>)}</div>
+            </div>)}</dl>
+          </div>
         </div>
-        <dl class="space-y-5">{x.l.map(([w, n], k) => <div>
-          <div class="flex justify-between gap-4"><dt class="text-white/75">{cols[k]}</dt><dd class="font-medium">{w}</dd></div>
-          <div aria-hidden="true" class="mt-2 grid grid-cols-4 gap-1.5">{[1, 2, 3, 4].map((j) => <i class:list={['h-2 rounded-full', j <= n ? 'bg-gold' : 'bg-white/15']}></i>)}</div>
-        </div>)}</dl>
+        <div class="mt-9 grid gap-7 border-t border-white/20 pt-7 md:grid-cols-3 md:gap-10">
+          <div><h3 class="!text-xl !text-gold">You can</h3><ul class="mt-3 space-y-2">{x.can.map((y) => <li class="leading-snug">{y}</li>)}</ul></div>
+          <div><h3 class="!text-xl !text-gold">Not yet</h3><ul class="mt-3 space-y-2">{x.no.map((y) => <li class="leading-snug">{y}</li>)}</ul></div>
+          <div><h3 class="!text-xl !text-gold">With us</h3><p class="mt-3 leading-snug">{x.us}</p></div>
+        </div>
       </div>)}
     </div>
-    <p class="mt-5 max-w-2xl text-sm text-muted">A simplified picture of a typical recovery, not a measurement. Everyone heals differently.</p>
+    <p class="mt-5 max-w-2xl text-sm text-muted">A simplified picture of a typical recovery, not a measurement. Bruises and swelling can be in other places. Everyone heals differently, so always follow what Dr. Tolga tells you.</p>
+
+    <h2 class="mt-16">When can I do things again?</h2>
+    <p class="mt-3 max-w-2xl text-muted">These are the usual times after face and neck surgery at our clinic.</p>
+    <dl class="mt-8 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">{glance.map(([a, b]) => <div class="border-t border-line py-5"><dt class="font-display text-xl text-clay">{a}</dt>{b.map((y) => <dd class="mt-1 text-ink">{y}</dd>)}</div>)}</dl>
+
     <div class="mt-10 rounded-xl border border-gold bg-paper p-6"><p class="font-semibold text-ink">If something worries you, we are here</p><p class="mt-2 text-muted">Write to your post-op nurse straight away if you have any bleeding, or pain that doesn’t go away.</p><p class="mt-2 text-sm text-muted">Heavy bleeding, sudden painful swelling, trouble breathing, chest pain, a painful swollen leg or a change in your vision can’t wait for a message. In Istanbul, press your call button. At home, call 999 or go to A&amp;E first, then let your nurse know.</p></div>
     <p class="mt-8"><a class="link-u" href="/blog/facelift-recovery-week-by-week-what-to-expect/">Read the full recovery guide</a></p>
   </section>
